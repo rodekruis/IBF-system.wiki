@@ -4,6 +4,7 @@ This Wiki page contains the software architecture documentation of the IBF Syste
 
 Quick access:
 - Download [ibf-system-software-arch-doc.docx](files/ibf-system-software-arch-doc.docx)
+- Download [ibf-system.eapx](files/ibf-system.eapx)
 
 For creating the software architecture documentation the tool [Sparx Enterprise Architect](https://www.sparxsystems.eu/) is used. This is a comprehensive proprietary (non-open source) tool to create documentation based on (amongst others) UML and is regarded as 'best of breed' in the sector. Open source alternatives have been evaluated, but at the moment none have been proven fit-for-purpose as an integrated high-productivity tool.
 
