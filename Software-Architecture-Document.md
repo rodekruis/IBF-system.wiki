@@ -1,4 +1,4 @@
-This Wiki page contains the software architecture documentation of the IBF System.
+NOT UP-TO-DATE! This software architecture document is basically only a template, which is not filled in.
 
 ## Enterprise Architect
 

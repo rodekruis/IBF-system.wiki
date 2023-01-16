@@ -1,3 +1,5 @@
+NOT UP-TO-DATE! This page is only a very early draft of some definitions.
+
 # DEFINITION OF IBF SYSTEM 
 a system that displays and disseminates early warning notifications for an incoming disaster and visualizes relevant information to support decision making following the country early action protocol
 
