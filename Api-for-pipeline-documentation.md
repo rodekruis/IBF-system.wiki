@@ -12,7 +12,7 @@ A complete update of the IBF-portal, consists of a set of API-calls.
 
 ### General
 
-1. `/admin-area-dynamic-data/exposure`
+1. `/admin-area-dynamic-data/exposure` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_exposure)
   - This is called once for every `leadTime` defined in IBF-system settings
   - And once for every `adminLevel` defined in IBF-system settings
   - And once for every `dynamicIndicator` defined in IBF-system settings
@@ -23,23 +23,23 @@ A complete update of the IBF-portal, consists of a set of API-calls.
 
 ### Floods
 
-2. `/event/triggers-per-leadtime`
+2. `/event/triggers-per-leadtime` > [example](https://ibf-demo.510.global/docs/#/event/EventController_uploadTriggersPerLeadTime)
   - To complete
 
-3. `/glofas-stations/triggers`
+3. `/glofas-stations/triggers` > [example](https://ibf-demo.510.global/docs/#/glofas-stations/GlofasStationController_uploadTriggerDataPerStation)
   - To complete
 
-4. `/admin-area-dynamic-data/raster/{disasterType}`
+4. `/admin-area-dynamic-data/raster/{disasterType}` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_postRaster)
   - Also `heavy-rain` and optional for `drought` (only `Ethiopia`)  
   - To complete
 
-5. `/event/event-map-image/{countryCodeISO3}/{disasterType}/{eventName}`
+5. `/event/event-map-image/{countryCodeISO3}/{disasterType}/{eventName}` > [example](https://ibf-demo.510.global/docs/#/event/EventController_postEventMapImage)
   - Optional: Only `South Sudan`
   - To complete
 
 ### Typhoon
 
-6. `/typhoon-track`
+6. `/typhoon-track` > [example](https://ibf-demo.510.global/docs/#/typhoon-track/TyphoonTrackController_uploadTyphoonTrack)
   - To complete
 
 
