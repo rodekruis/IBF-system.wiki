@@ -30,7 +30,6 @@ A complete update of the IBF-portal, consists of a set of API-calls.
   - To complete
 
 4. `/admin-area-dynamic-data/raster/{disasterType}` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_postRaster)
-  - Also `heavy-rain` and optional for `drought` (only `Ethiopia`)  
   - To complete
 
 5. `/event/event-map-image/{countryCodeISO3}/{disasterType}/{eventName}` > [example](https://ibf-demo.510.global/docs/#/event/EventController_postEventMapImage)
@@ -41,6 +40,28 @@ A complete update of the IBF-portal, consists of a set of API-calls.
 
 6. `/typhoon-track` > [example](https://ibf-demo.510.global/docs/#/typhoon-track/TyphoonTrackController_uploadTyphoonTrack)
   - To complete
+
+### Flash floods
+
+4. `/admin-area-dynamic-data/raster/{disasterType}` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_postRaster)
+  - The filename is defined as `flood_extent_<leadTime>_<countryCodeISO3>.tif`.
+  - This means that if there are 2 events with the same `leadTime`, they have to be combined in the same flood extent tif-file.
+  - The flood extent should always be uploaded with the same bounding box, even if the event area is smaller.
+
+7. `/point-data/exposure-status` > [example](https://ibf-demo.510.global/docs/#/point-data/PointDataController_uploadAssetExposureStatus)
+  - Call this to upload a set of exposed point assets, per `leadTime`, and per `pointDataCategory` (health_sites,schools,waterpoints_internal)
+  - The set of `exposedFids` has to match with the `fid`s of the initial (static) set of point assets data.
+
+8. `/lines-data/exposure-status` > [example](https://ibf-demo.510.global/docs/#/lines-data/LinesDataController_uploadAssetExposureStatus)
+  - Call this to upload a set of exposed line assets (which means `roads` and `buildings` in practice), per `leadTime`.
+  - The set of `exposedFids` has to match with the `fid`s of the initial (static) set of point assets data.
+
+#### Other Flash floods specific notes
+- After an event has started, the pipeline will keep uploading it with `leadTime` = `0-hour` for 5 days, without changing the forecast values any more. This means the event will stay visible in the portal long enough to still act upon. NOTE: the pipeline could deviate from th number 5, but shouldn't without agreeing first.
+- To upload a `warning` instead of a `trigger`, keep everything the same, but make sure that `alert_threshold` = 0 for all areas. NOTE: that it is agreed that warnings are only uploaded for `leadTime` of more than 12 hours. The pipeline could deviate from this, but shouldn't without agreeing first.
+- `no-trigger` scenario is uploaded with `leadTime` = `1-hour` and `eventName = NULL` (unlike `warning` above where `eventName` is filled)
+- Only `leadTimes` 1-12/15/18/21/24/48 hours are defined. If the pipeline calculates un unavailable leadTime, this is rounded down.
+
 
 
 ## General notes on Timing
