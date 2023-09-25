@@ -13,15 +13,15 @@ A complete update of the IBF-portal, consists of a set of API-calls.
 ### General
 
 1. `/admin-area-dynamic-data/exposure` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_exposure)
-  - This is called once for every `leadTime` defined in IBF-system settings
-  - And once for every `adminLevel` defined in IBF-system settings
-  - And once for every `dynamicIndicator` defined in IBF-system settings
-  - Always included as dynamic indicator is `alert_threshold`. This determines 0/1 per admin-area if it's triggered or not. The API-call with this indicator should always be done last. 
-  - Also included is the main exposure indicator (`actionUnit` in `disasters.json`), e.g. `population_affected`.
-  - Also may be included are additional dynamic indicator, e.g. `windspeed` or `population_affected_u5`.
-  - E.g. with 2 `leadTimes`, 3 `adminLevels` and 5 `dynamicIndicators` this means 2 * 3 * 5 = 30 API-calls.
+- This is called once for every `leadTime` defined in IBF-system settings
+- And once for every `adminLevel` defined in IBF-system settings
+- And once for every `dynamicIndicator` defined in IBF-system settings
+- Always included as dynamic indicator is `alert_threshold`. This determines 0/1 per admin-area if it's triggered or not. The API-call with this indicator should always be done last. 
+- Also included is the main exposure indicator (`actionUnit` in `disasters.json`), e.g. `population_affected`.
+- Also may be included are additional dynamic indicator, e.g. `windspeed` or `population_affected_u5`.
+- E.g. with 2 `leadTimes`, 3 `adminLevels` and 5 `dynamicIndicators` this means 2 * 3 * 5 = 30 API-calls.
 
-### Floods
+### Floods - additional API-calls
 
 2. `/event/triggers-per-leadtime` > [example](https://ibf-demo.510.global/docs/#/event/EventController_uploadTriggersPerLeadTime)
   - To complete
@@ -36,12 +36,12 @@ A complete update of the IBF-portal, consists of a set of API-calls.
   - Optional: Only `South Sudan`
   - To complete
 
-### Typhoon
+### Typhoon - additional API-calls
 
 6. `/typhoon-track` > [example](https://ibf-demo.510.global/docs/#/typhoon-track/TyphoonTrackController_uploadTyphoonTrack)
   - To complete
 
-### Flash floods
+### Flash floods - additional API-calls
 
 4. `/admin-area-dynamic-data/raster/{disasterType}` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_postRaster)
   - The filename is defined as `flood_extent_<leadTime>_<countryCodeISO3>.tif`.
@@ -57,8 +57,8 @@ A complete update of the IBF-portal, consists of a set of API-calls.
   - The set of `exposedFids` has to match with the `fid`s of the initial (static) set of point assets data.
 
 #### Other Flash floods specific notes
-- After an event has started, the pipeline will keep uploading it with `leadTime` = `0-hour` for 5 days, without changing the forecast values any more. This means the event will stay visible in the portal long enough to still act upon. NOTE: the pipeline could deviate from th number 5, but shouldn't without agreeing first.
-- To upload a `warning` instead of a `trigger`, keep everything the same, but make sure that `alert_threshold` = 0 for all areas. NOTE: that it is agreed that warnings are only uploaded for `leadTime` of more than 12 hours. The pipeline could deviate from this, but shouldn't without agreeing first.
+- After an event has started, the pipeline will keep uploading it with `leadTime` = `0-hour` for 5 days, without changing the forecast values any more. This means the event will stay visible in the portal long enough to still act upon. NOTE: the pipeline owner could deviate from th number 5, but shouldn't without agreeing first.
+- To upload a `warning` instead of a `trigger`, keep everything the same, but make sure that `alert_threshold` = 0 for all areas. NOTE: that it is agreed that warnings are only uploaded for `leadTime` of more than 12 hours. The pipeline owner could deviate from this, but shouldn't without agreeing first.
 - `no-trigger` scenario is uploaded with `leadTime` = `1-hour` and `eventName = NULL` (unlike `warning` above where `eventName` is filled)
 - Only `leadTimes` 1-12/15/18/21/24/48 hours are defined. If the pipeline calculates un unavailable leadTime, this is rounded down.
 
@@ -71,7 +71,7 @@ A complete update of the IBF-portal, consists of a set of API-calls.
   - Heavy rainfall (daily)
   - Dengue/Malaria (monthly)
   - Drought (monthly)
-  - Typhoon (6-hourly)
+  - Typhoon/Flash-floods (6-hourly)
 
 - The update frequency of a pipeline cannot be unilaterally changed, as there is code in the API and portal that is hard-coded on this.
 - If there is another update from the pipeline within the same period, this will replace existing data from that period. So for floods, a 2nd upload on the same day will replace the 1st one. For drought, a second upload in the same month, etc.
