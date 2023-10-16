@@ -16,8 +16,8 @@ A complete update of the IBF-portal, consists of a set of API-calls.
 - This is called once for every `leadTime` defined in IBF-system settings
 - And once for every `adminLevel` defined in IBF-system settings
 - And once for every `dynamicIndicator` defined in IBF-system settings
-- Always included as dynamic indicator is `alert_threshold`. This determines 0/1 per admin-area if it's triggered or not. The API-call with this indicator should always be done last. 
-- Also included is the main exposure indicator (`actionUnit` in `disasters.json`), e.g. `population_affected`.
+- Always include as dynamic indicator `alert_threshold`. This determines 0/1 per admin-area if it's triggered or not. The API-call with this indicator should always be done last. 
+- Also always include is the main exposure indicator (called `actionUnit` in `disasters.json`), e.g. `population_affected`. This is the default colour layer in the map, is mentioned in the speech bubble per admin-area, etc. 
 - Also may be included are additional dynamic indicator, e.g. `windspeed` or `population_affected_u5`.
 - E.g. with 2 `leadTimes`, 3 `adminLevels` and 5 `dynamicIndicators` this means 2 * 3 * 5 = 30 API-calls.
 
@@ -44,6 +44,7 @@ A complete update of the IBF-portal, consists of a set of API-calls.
 ### Flash floods - additional API-calls
 
 4. `/admin-area-dynamic-data/raster/{disasterType}` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_postRaster)
+  - This bullet is deliberately numbered 4, because it is the same endpoint as already mentioned above under `Floods`. It works the same in both cases, but is listed separately for each disaster type it is relevant for, with its own specific notes.
   - The filename is defined as `flood_extent_<leadTime>_<countryCodeISO3>.tif`.
   - This means that if there are 2 events with the same `leadTime`, they have to be combined in the same flood extent tif-file.
   - The flood extent should always be uploaded with the same bounding box, even if the event area is smaller.
@@ -51,16 +52,19 @@ A complete update of the IBF-portal, consists of a set of API-calls.
 7. `/point-data/exposure-status` > [example](https://ibf-demo.510.global/docs/#/point-data/PointDataController_uploadAssetExposureStatus)
   - Call this to upload a set of exposed point assets, per `leadTime`, and per `pointDataCategory` (health_sites,schools,waterpoints_internal)
   - The set of `exposedFids` has to match with the `fid`s of the initial (static) set of point assets data.
+  - Only exposed `fid`s are uploaded, not the non-exposed ones.
 
 8. `/lines-data/exposure-status` > [example](https://ibf-demo.510.global/docs/#/lines-data/LinesDataController_uploadAssetExposureStatus)
   - Call this to upload a set of exposed line assets (which means `roads` and `buildings` in practice), per `leadTime`.
   - The set of `exposedFids` has to match with the `fid`s of the initial (static) set of point assets data.
+  - Only exposed `fid`s are uploaded, not the non-exposed ones.
 
 #### Other Flash floods specific notes
 - After an event has started, the pipeline will keep uploading it with `leadTime` = `0-hour` for 5 days, without changing the forecast values any more. This means the event will stay visible in the portal long enough to still act upon. NOTE: the pipeline owner could deviate from th number 5, but shouldn't without agreeing first.
 - To upload a `warning` instead of a `trigger`, keep everything the same, but make sure that `alert_threshold` = 0 for all areas. NOTE: that it is agreed that warnings are only uploaded for `leadTime` of more than 12 hours. The pipeline owner could deviate from this, but shouldn't without agreeing first.
 - `no-trigger` scenario is uploaded with `leadTime` = `1-hour` and `eventName = NULL` (unlike `warning` above where `eventName` is filled)
 - Only `leadTimes` 1-12/15/18/21/24/48 hours are defined. If the pipeline calculates un unavailable leadTime, this is rounded down.
+- Also non-exposed Traditional Authorities within an exposed district/event are uploaded with `alert_threshold`=0 and `population_affected` present.
 
 
 
