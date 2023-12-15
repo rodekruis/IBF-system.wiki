@@ -26,8 +26,11 @@ A complete update of the IBF-portal, consists of a set of API-calls.
 2. `/event/triggers-per-leadtime` > [example](https://ibf-demo.510.global/docs/#/event/EventController_uploadTriggersPerLeadTime)
   - To complete
 
-3. `/glofas-stations/triggers` > [example](https://ibf-demo.510.global/docs/#/glofas-stations/GlofasStationController_uploadTriggerDataPerStation)
-  - To complete
+3. `point-data/dynamic` > [example](https://ibf-demo.510.global/docs/#/point-data/PointDataController_uploadDynamicPointData)
+  - Used for uploading Glofas station dynamic data
+  - [OLD] `/glofas-stations/triggers` > [example](https://ibf-demo.510.global/docs/#/glofas-stations/GlofasStationController_uploadTriggerDataPerStation)
+  - The endpoint to use changed recently, but this old endpoint is kept in for a grace period. Using either one will work. Each has their own input-format though (see example links)
+
 
 4. `/admin-area-dynamic-data/raster/{disasterType}` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_postRaster)
   - To complete
@@ -49,10 +52,16 @@ A complete update of the IBF-portal, consists of a set of API-calls.
   - This means that if there are 2 events with the same `leadTime`, they have to be combined in the same flood extent tif-file.
   - The flood extent should always be uploaded with the same bounding box, even if the event area is smaller.
 
-7. `/point-data/exposure-status` > [example](https://ibf-demo.510.global/docs/#/point-data/PointDataController_uploadAssetExposureStatus)
-  - Call this to upload a set of exposed point assets, per `leadTime`, and per `pointDataCategory` (health_sites,schools,waterpoints_internal)
-  - The set of `exposedFids` has to match with the `fid`s of the initial (static) set of point assets data.
-  - Only exposed `fid`s are uploaded, not the non-exposed ones.
+7. `point-data/dynamic` >  [example](https://ibf-demo.510.global/docs/#/point-data/PointDataController_uploadDynamicPointData)
+  - Call this to upload dynamic attributs of point assets, per `pointDataCategory` and optionally per `leadTime`
+  - The `fid`s has to match with the `fid`s of the initial (static) set of point assets data.
+  - Used for uploading `exposure` of schools/health sites/waterpoints
+    - with `key=exposure` and `pointDataCategory`=schools/health sites/waterpoints
+    - Only exposed `fid`s are uploaded, not the non-exposed ones.
+  - Also used for uploading dynamic attributes of `gauges`
+    - with `pointDataCategory=gauges` and `key=waterLevel/waterLevelPrevious/waterLevelReference`
+  - [OLD] `/point-data/exposure-status` > [example](https://ibf-demo.510.global/docs/#/point-data/PointDataController_uploadAssetExposureStatus)
+  - The endpoint to use changed recently, but this old endpoint is kept in for a grace period. Using either one will work. Each has their own input-format though (see example links)
 
 8. `/lines-data/exposure-status` > [example](https://ibf-demo.510.global/docs/#/lines-data/LinesDataController_uploadAssetExposureStatus)
   - Call this to upload a set of exposed line assets (which means `roads` and `buildings` in practice), per `leadTime`.
