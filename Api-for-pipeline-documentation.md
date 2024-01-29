@@ -16,18 +16,28 @@ A complete update of the IBF-portal, consists of a set of API-calls.
 - This is called once for every `leadTime` defined in IBF-system settings
 - And once for every `adminLevel` defined in IBF-system settings
 - And once for every `dynamicIndicator` defined in IBF-system settings
-- Always include as dynamic indicator `alert_threshold`. This determines 0/1 per admin-area if it's triggered or not. The API-call with this indicator should always be done last. 
-- Also always include is the main exposure indicator (called `actionUnit` in `disasters.json`), e.g. `population_affected`. This is the default colour layer in the map, is mentioned in the speech bubble per admin-area, etc. 
-- Also may be included are additional dynamic indicator, e.g. `windspeed` or `population_affected_u5`.
+- Always include as dynamic indicator `alert_threshold`. 
+  - This has value 0 (no alert) or 1 (trigger alert) per admin-area. 
+  - For disaster-type `Floods` it is now also possible to upload values 0.3/0.7 to signify low/medium warnings. This should be the case for exactly those admin-areas mapped to Glofas stations with `eapAlertClass` = `min`/`med` (see bullet 3 below).
+  - The API-call with this indicator should always be done last. 
+- Also always included is the main exposure indicator (called `actionUnit` in `disasters.json`), e.g. `population_affected`. This is the default colour layer in the map, is mentioned in the speech bubble per admin-area, etc. 
+- Also may be included are additional dynamic indicator, e.g. `windspeed` or `population_affected_u5`. This is optional.
 - E.g. with 2 `leadTimes`, 3 `adminLevels` and 5 `dynamicIndicators` this means 2 * 3 * 5 = 30 API-calls.
 
 ### Floods - additional API-calls
 
 2. `/event/triggers-per-leadtime` > [example](https://ibf-demo.510.global/docs/#/event/EventController_uploadTriggersPerLeadTime)
-  - To complete
+  - This API-call is used to upload wheter there is a trigger yes/no per lead-time in the timeline.
+  - For the `active leadTimes` (e.g. `5-day` in Uganda) this would not be necessary, as it is already inferred from the exposure data (bullet 1). For the other ones it is necessary.
+  - This functionality is only used for `Floods` at the moment, for all other disaster-types `non-active leadTimes` are not shown as triggered.
+  - The `triggered` property per `leadTime` is used to signify no alert vs any alert (trigger or warning). (NOTE the property name is old and now confusing, and should be changed.)
+  - The `thresholdReached` per `leadTime` is used to distinguish trigger alerts from warning alerts. This means it should be `false` if the model run contains warnings only. It should be `true` if at least some trigger alert is included.
 
 3. `point-data/dynamic` > [example](https://ibf-demo.510.global/docs/#/point-data/PointDataController_uploadDynamicPointData)
   - Used for uploading Glofas station dynamic data
+  - For Glofas data, a separate API-call must be made for each `key`: `forecastLevel`,`forecastReturnPeriod`,`triggerLevel`,`eapAlertClass`
+  - `eapAlertClass` must be one of the values `no`,`min`,`med` or `max`, where the first means no alert, the last means trigger alert, and the middle categories represent lower threshold (optional to use by country pipeline).
+  - Note that the pipeline can decide per country on what basis/logic to put stations in a certain `eapAlertClass`, e.g. based on `Glofas probability` or on `Return period`.
   - [OLD] `/glofas-stations/triggers` > [example](https://ibf-demo.510.global/docs/#/glofas-stations/GlofasStationController_uploadTriggerDataPerStation)
   - The endpoint to use changed recently, but this old endpoint is kept in for a grace period. Using either one will work. Each has their own input-format though (see example links)
 
