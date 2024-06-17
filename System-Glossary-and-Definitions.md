@@ -29,7 +29,7 @@ A continuous number ∈ [0, 1] representing the probability of a certain hazard 
 #### **risk**
 A linear combination of severity and likelihood.
 
-#### **risk class**
+#### **risk level**
 A discrete classification of risk, e.g. _high_, _medium_ and _low_ risk.
 
 #### **threshold**
