@@ -6,7 +6,7 @@ a system that displays and disseminates early warning notifications for an incom
 ### SYSTEM COMPONENTS & DEFINITIONS
 
 The components of the **IBF System** are
-* **IBF dashboard**, a.k.a. Portal, i.e. the frontend
+* **IBF dashboard**, i.e. the frontend
 * **IBF API**, i.e. the backend
 * **IBF pipelines**, i.e. implementations of the trigger models
 * **IBF database**
