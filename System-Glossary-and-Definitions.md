@@ -1,23 +1,23 @@
-NOT UP-TO-DATE! This page is only a very early draft of some definitions.
-
 ### DEFINITION OF IBF SYSTEM 
-a system that displays and disseminates early warning notifications for an incoming disaster and visualizes relevant information to support decision making following the country early action protocol
+a system that displays and disseminates early warning notifications for an incoming disaster and visualizes relevant information to support decision making, following the country early action protocol.
 
 ### SYSTEM COMPONENTS & DEFINITIONS
 
 The components of the **IBF System** are
 * **IBF dashboard**, i.e. the frontend
 * **IBF API**, i.e. the backend
-* **IBF pipelines**, i.e. implementations of the trigger models
 * **IBF database**
+* **IBF pipelines**, i.e. implementations of trigger models
+
+Additionally, we refer to the **IBF app** as the combination of IBF dashboard and IBF API, i.e. frontend and backend.
 
 #### **IBF pipelines**
 the IBF pipelines roughly follow three steps:
- 1. **ingest** hazard and vulnerability data, from external data providers
- 2. **forecast** the risk and potential impact of hazards for given lead time(s)
-   1. compute _severity_, _likelihood_, and _risk_
-   3. compute _exposure_, i.e. any data supporting severity
- 4. upload this information using the IBF API
+1. **ingest** hazard and vulnerability data, from external data providers
+2. **forecast** the risk and potential impact of hazards for given lead time(s)
+    * compute _severity_, _likelihood_, and _risk_
+    * compute _exposure_, i.e. any data supporting severity
+4. send this information to the IBF app
 Note: the pipelines upload all information regardless of risk, each time they run.
 
 #### **severity**
