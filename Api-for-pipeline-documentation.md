@@ -2,7 +2,7 @@
 
 This documentation is meant to make clear to pipeline owners how to exactly call IBF-system's API correctly. 
 - This is relevant both for internal (510) pipeline owners and for external pipeline owners. 
-- This goes further than how to accomplish 1 successful API-call, but aims to make clear which complete "set" of API-calls is needed for a correct working IBF-portal. This differs for example per disaster type. 
+- This goes further than how to accomplish 1 successful API-call, but aims to make clear which complete "set" of API-calls is needed for a correct working IBF-portal. This differs per disaster-type. 
 - It also aims to make clear which different scenarios there are. This also differs per disaster type. There is always at least 'trigger' vs. 'no trigger'. But for example disaster type 'typhoon' contains 'event below trigger', 'event without landfall', etc.
 
 
@@ -10,21 +10,28 @@ This documentation is meant to make clear to pipeline owners how to exactly call
 
 A complete update of the IBF-portal, consists of a set of API-calls.
 
-### General
+### Floods
+
+#### General structure of pipeline
+- Start a loop per Glofas station, which is agreed to be the definition of an `event` for `floods`. It is theoretically possible to change event-definition (to e.g. river basin), but this should be agreed with IBF dev team beforehand.
+  - For each station: determine calculated leadTim
+- Lead time: Next, determine the lead time per event, which is defined as the first day (between 0-day and 7-day) when the forecast exceeds a threshold.
+  - TODO: note on multiple thresholds here?
+- Next start a loop over all stations that exceed a threshold
+  - Define `leadTime` as the above identified first leadTime 
 
 1. `/admin-area-dynamic-data/exposure` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_exposure)
-- This is called once for every `leadTime` defined in IBF-system settings
-- And once for every `adminLevel` defined in IBF-system settings
-- And once for every `dynamicIndicator` defined in IBF-system settings
+- This is the main API-call which uploads dynamnic indicators per admin-area.
+- This is called once for every `eventName`, which is agreed to be defined per Glofas station. It is theoretically possible to change event-definition (to e.g. river basin), but this should be agreed with IBF dev team beforehand.
+- Within the event-loop, start a loop over every `adminLevel` defined in IBF-system settings
+- Within this loop, make an API-call per `dynamicIndicator` defined in IBF-system settings
 - Always include as dynamic indicator `alert_threshold`. 
   - This has value 0 (no alert) or 1 (trigger alert) per admin-area. 
-  - For disaster-type `Floods` it is now also possible to upload values 0.3/0.7 to signify low/medium warnings. This should be the case for exactly those admin-areas mapped to Glofas stations with `eapAlertClass` = `min`/`med` (see bullet 3 below).
+  - Only for disaster-type `floods` it is now also possible to upload values 0.3/0.7 to signify low/medium warnings. This should be the case for exactly those admin-areas mapped to Glofas stations with `eapAlertClass` = `min`/`med` (see info for `point-data/dynamic` API-call below).
   - The API-call with this indicator should always be done last. 
 - Also always included is the main exposure indicator (called `actionUnit` in `disasters.json`), e.g. `population_affected`. This is the default colour layer in the map, is mentioned in the speech bubble per admin-area, etc. 
 - Also may be included are additional dynamic indicator, e.g. `windspeed` or `population_affected_u5`. This is optional.
-- E.g. with 2 `leadTimes`, 3 `adminLevels` and 5 `dynamicIndicators` this means 2 * 3 * 5 = 30 API-calls.
-
-### Floods - additional API-calls
+- E.g. with 2 `events`, 3 `adminLevels` and 5 `dynamicIndicators` this means 2 * 3 * 5 = 30 API-calls.
 
 2. `/event/triggers-per-leadtime` > [example](https://ibf-demo.510.global/docs/#/event/EventController_uploadTriggersPerLeadTime)
   - This API-call is used to upload wheter there is a trigger yes/no per lead-time in the timeline.
@@ -43,7 +50,9 @@ A complete update of the IBF-portal, consists of a set of API-calls.
 
 
 4. `/admin-area-dynamic-data/raster/{disasterType}` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_postRaster)
-  - To complete
+  - Used for uploading the flood extent raster.
+  - The file name should be `flood_extent_<leadTime>_<countryCodeISO3>.tif`
+  - Note that multiple events with the same `leadTime` should be aggregated into one .tif first. This implies the aggregation and API-calls should be done after the loop over events. 
 
 5. `/event/event-map-image/{countryCodeISO3}/{disasterType}/{eventName}` > [example](https://ibf-demo.510.global/docs/#/event/EventController_postEventMapImage)
   - Optional: Only `South Sudan`
