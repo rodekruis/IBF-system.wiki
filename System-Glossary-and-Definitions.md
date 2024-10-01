@@ -9,7 +9,7 @@ The components of the **IBF System** are
 * **IBF database**
 * **IBF pipelines**, i.e. implementations of trigger models
 
-Additionally, we refer to the **IBF app** as the combination of IBF dashboard and IBF API, i.e. frontend and backend.
+Additionally, we refer to the **IBF portal** as the combination of IBF dashboard and IBF API, i.e. frontend and backend.
 
 #### **IBF pipelines**
 the IBF pipelines roughly follow three steps:
@@ -17,7 +17,7 @@ the IBF pipelines roughly follow three steps:
 2. **forecast** the risk and potential impact of hazards for given lead time(s)
     * compute _severity_, _likelihood_, and _risk_
     * compute _exposure_, i.e. any data supporting severity
-4. send this information to the IBF app
+4. send this information to the IBF portal
 Note: the pipelines upload all information regardless of risk, each time they run.
 
 #### **severity**
