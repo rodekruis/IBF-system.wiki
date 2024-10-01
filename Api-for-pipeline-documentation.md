@@ -8,57 +8,80 @@ This documentation is meant to make clear to pipeline owners how to exactly call
 
 ## Complete pipeline upload
 
-A complete update of the IBF-portal, consists of a set of API-calls.
-
 ### Floods
 
 #### General structure of pipeline
 - Start a loop per Glofas station, which is agreed to be the definition of an `event` for `floods`. It is theoretically possible to change event-definition (to e.g. river basin), but this should be agreed with IBF dev team beforehand.
-  - For each station: determine calculated leadTim
-- Lead time: Next, determine the lead time per event, which is defined as the first day (between 0-day and 7-day) when the forecast exceeds a threshold.
-  - TODO: note on multiple thresholds here?
-- Next start a loop over all stations that exceed a threshold
-  - Define `leadTime` as the above identified first leadTime 
+- Per station/event execute the following logic to identify the `leadTime` (between 0-day and 7-day) to use in API-calls for this event
+  - determine the 1st `leadTime` above trigger threshold
+  - if nowhere above trigger threshold, determine 1st leadTime above any threshold (so only applicable if multiple thresholds defined for country)
+  - if nowhere above any threshold, continue with next station/event (there are some API-calls to do after event-loop, see below) 
+  - (Omitting exception on no trigger > 5 days for Uganda. This is pipeline logic, the API does not care about.)
+  - Upload exposure data per admin-area for this event via `POST /admin-area-dynamic-data/exposure` (see 1. below)
+  - Upload trigger data per `leadTime` for this event via `POST /event/triggers-per-leadtime` (see 2. below)
+  - Upload Glofas station data for this event via `POST /point-data/dynamic` (see 3. below)
+  - Upload map image via `POST /event/event-map-image/{countryCodeISO3}/{disasterType}/{eventName}` (see 4. below)
+- After the event loop:
+  - Close old events via `POST /event/close-events` (see 5. below)
+  - Upload Glofas station data for all other stations via `POST /point-data-dynamic` (see 2. below)
+  - Upload flood extent raster per `leadTime` via `POST /admin-area-dynamic-data/raster/{disasterType}` (see 6. below)
+  - [Only if no stations above any threshold] Upload `no alert` exposure data via `POST /admin-area-dynamic-data/exposure` (see 1. below)
 
-1. `/admin-area-dynamic-data/exposure` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_exposure)
-- This is the main API-call which uploads dynamnic indicators per admin-area.
-- This is called once for every `eventName`, which is agreed to be defined per Glofas station. It is theoretically possible to change event-definition (to e.g. river basin), but this should be agreed with IBF dev team beforehand.
+#### Details per endpoint
+
+1. `POST /admin-area-dynamic-data/exposure` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_exposure)
+- This is the main API-call which uploads dynamic (usually exposure) data per admin-area.
+- This is called once for every `eventName`, which is agreed to be defined per Glofas station. 
 - Within the event-loop, start a loop over every `adminLevel` defined in IBF-system settings
 - Within this loop, make an API-call per `dynamicIndicator` defined in IBF-system settings
 - Always include as dynamic indicator `alert_threshold`. 
   - This has value 0 (no alert) or 1 (trigger alert) per admin-area. 
   - Only for disaster-type `floods` it is now also possible to upload values 0.3/0.7 to signify low/medium warnings. This should be the case for exactly those admin-areas mapped to Glofas stations with `eapAlertClass` = `min`/`med` (see info for `point-data/dynamic` API-call below).
   - The API-call with this indicator should always be done last. 
-- Also always included is the main exposure indicator (called `actionUnit` in `disasters.json`), e.g. `population_affected`. This is the default colour layer in the map, is mentioned in the speech bubble per admin-area, etc. 
-- Also may be included are additional dynamic indicator, e.g. `windspeed` or `population_affected_u5`. This is optional.
+- Also always included is the main exposure indicator (called `actionUnit` in `disasters.json`), e.g. `population_affected`. 
+- Optionally include any other dynamic indicators, e.g. `windspeed` or `population_affected_u5`.
 - E.g. with 2 `events`, 3 `adminLevels` and 5 `dynamicIndicators` this means 2 * 3 * 5 = 30 API-calls.
+- No alert scenario: this endpoint is also used to indicate a `no alert` scenario. Call this endpoint after the event-loop:
+    - With `eventName=null` and `leadTime=1-day` and for each `adminLevel`
+    - Upload `alert_threshold` layer with value=0 for all admin-areas
+    - Upload `population_affected` layer with value =0 for all admin-areas (To check: is still needed?) 
 
-2. `/event/triggers-per-leadtime` > [example](https://ibf-demo.510.global/docs/#/event/EventController_uploadTriggersPerLeadTime)
-  - This API-call is used to upload wheter there is a trigger yes/no per lead-time in the timeline.
-  - For the `active leadTimes` (e.g. `5-day` in Uganda) this would not be necessary, as it is already inferred from the exposure data (bullet 1). For the other ones it is necessary.
-  - This functionality is only used for `Floods` at the moment, for all other disaster-types `non-active leadTimes` are not shown as triggered.
-  - The `triggered` property per `leadTime` is used to signify no alert vs any alert (trigger or warning). (NOTE the property name is old and now confusing, and should be changed.)
-  - The `thresholdReached` per `leadTime` is used to distinguish trigger alerts from warning alerts. This means it should be `false` if the model run contains warnings only. It should be `true` if at least some trigger alert is included.
+2. `POST /event/triggers-per-leadtime` > [example](https://ibf-demo.510.global/docs/#/event/EventController_uploadTriggersPerLeadTime)
+  - This API-call is used to indicate per event for which leadTimes warnings and/or triggers are determined (between 0-day and 7-day)
+  - This functionality is only used for `Floods` at the moment.
+  - The `triggered` property per `leadTime` is used to signify no alert vs any alert (trigger or warning). (NOTE: the property name is old and now confusing, and should be changed.)
+  - The `thresholdReached` per `leadTime` is used to distinguish trigger alerts from warning alerts. This means it should be `false` for a warning, and `true` for a trigger. 
 
-3. `point-data/dynamic` > [example](https://ibf-demo.510.global/docs/#/point-data/PointDataController_uploadDynamicPointData)
+3. `POST point-data/dynamic` > [example](https://ibf-demo.510.global/docs/#/point-data/PointDataController_uploadDynamicPointData)
   - Used for uploading Glofas station dynamic data
   - For Glofas data, a separate API-call must be made for each `key`: `forecastLevel`,`forecastReturnPeriod`,`triggerLevel`,`eapAlertClass`
-  - `eapAlertClass` must be one of the values `no`,`min`,`med` or `max`, where the first means no alert, the last means trigger alert, and the middle categories represent lower threshold (optional to use by country pipeline).
-  - Note that the pipeline can decide per country on what basis/logic to put stations in a certain `eapAlertClass`, e.g. based on `Glofas probability` or on `Return period`.
-  - [OLD] `/glofas-stations/triggers` > [example](https://ibf-demo.510.global/docs/#/glofas-stations/GlofasStationController_uploadTriggerDataPerStation)
-  - The endpoint to use changed recently, but this old endpoint is kept in for a grace period. Using either one will work. Each has their own input-format though (see example links)
+  - `eapAlertClass` must be one of the values `no`,`min`,`med` or `max`, where the first means no alert, the last means trigger alert, and the middle categories represent lower threshold (only use this if multiple thresholds are defined for the country). These values should align with alert_threshold=0/0.3/0.7/1 in the exposure endpoint.
+  - Note that the pipeline can decide per country on what basis/logic to put stations in a certain `eapAlertClass`, e.g. based on `Glofas probability` (which is the case for Zambia currently) or on `Return period/water discharge level` (which is the case for all other countries).
+  - This API-call is made per event/station within the event-loop.
+  - Additionally, 1 more API-call with all remaining stations is made after the event-loop. In case of no alerts, this means all stations are in this call.
 
+4. `POST /event/event-map-image/{countryCodeISO3}/{disasterType}/{eventName}` > [example](https://ibf-demo.510.global/docs/#/event/EventController_postEventMapImage)
+  - Currently only used for South Sudan
+  - The pipeline produces a map image which is uploaded, and then used in the email.
+  Optional: Only `South Sudan`
+  - File should be .png format, no requirements on filename. 
 
-4. `/admin-area-dynamic-data/raster/{disasterType}` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_postRaster)
-  - Used for uploading the flood extent raster.
+5. `POST event/close-events` > [example](https://ibf-demo.510.global/docs/#/event/EventController_closeEvents)
+  - This call closes old events for the given `country` and `disasterType`.
+  - This call must always be mode wheter there are currently alerts or not.
+
+6. `POST /admin-area-dynamic-data/raster/{disasterType}` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_postRaster)
+  - Used for uploading the flood extent rasters.
   - The file name should be `flood_extent_<leadTime>_<countryCodeISO3>.tif`
   - Note that multiple events with the same `leadTime` should be aggregated into one .tif first. This implies the aggregation and API-calls should be done after the loop over events. 
+  - Flood extents are only calculated for triggers, not for warnings.
+  - The pipeline should also upload an empty raster for all `no alert` and all `warning` leadTimes, as otherwise Geoserver will keep showing the last available data from previous pipeline runs for those `leadTimes`. This means that in case of no alerts an empty raster is uploaded for every leadTime.
 
-5. `/event/event-map-image/{countryCodeISO3}/{disasterType}/{eventName}` > [example](https://ibf-demo.510.global/docs/#/event/EventController_postEventMapImage)
-  - Optional: Only `South Sudan`
-  - To complete
 
-### Typhoon - additional API-calls
+
+### Typhoon
+
+1. 
 
 6. `/typhoon-track` > [example](https://ibf-demo.510.global/docs/#/typhoon-track/TyphoonTrackController_uploadTyphoonTrack)
   - To complete
