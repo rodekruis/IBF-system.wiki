@@ -12,11 +12,12 @@ This documentation is meant to make clear to pipeline owners how to exactly call
 
 #### General structure of pipeline
 - Start a loop per Glofas station, which is agreed to be the definition of an `event` for `floods`. It is theoretically possible to change event-definition (to e.g. river basin), but this should be agreed with IBF dev team beforehand.
-- Per station/event execute the following logic to identify the `leadTime` (between 0-day and 7-day) to use in API-calls for this event
-  - determine the 1st `leadTime` above trigger threshold
-  - if nowhere above trigger threshold, determine 1st leadTime above any threshold (so only applicable if multiple thresholds defined for country)
-  - if nowhere above any threshold, continue with next station/event (there are some API-calls to do after event-loop, see below) 
-  - (Omitting exception on no trigger > 5 days for Uganda. This is pipeline logic, the API does not care about.)
+- Per station/event
+  - execute the following logic to identify the `leadTime` (between 0-day and 7-day) to use in API-calls for this event
+    - determine the 1st `leadTime` above trigger threshold
+      - if found: also determine if a warning threshold is already exceeded earlier, and remember this for the `POST /event/triggers-per-leadtime` call (see 2. below)
+    - if nowhere above trigger threshold, determine 1st leadTime above any threshold (so only applicable if multiple thresholds defined for country)
+    - if nowhere above any threshold, continue with next station/event (there are some API-calls to do after event-loop, see below) 
   - Upload exposure data per admin-area for this event via `POST /admin-area-dynamic-data/exposure` (see 1. below)
   - Upload trigger data per `leadTime` for this event via `POST /event/triggers-per-leadtime` (see 2. below)
   - Upload Glofas station data for this event via `POST /point-data/dynamic` (see 3. below)
@@ -52,6 +53,7 @@ This documentation is meant to make clear to pipeline owners how to exactly call
   - This functionality is only used for `Floods` at the moment.
   - The `triggered` property per `leadTime` is used to signify no alert vs any alert (trigger or warning). (NOTE: the property name is old and now confusing, and should be changed.)
   - The `thresholdReached` per `leadTime` is used to distinguish trigger alerts from warning alerts. This means it should be `false` for a warning, and `true` for a trigger. 
+  - Use these properties to indicate a scenario where an observed trigger already exceeds a warning threshold earlier. Do so by setting `triggered=true` and `thresholdReached=false` for the `leadTimes` where a warning is exceeded and the trigger is not. For the `leadTimes` where the trigger is exceeded, both are true. 
 
 3. `POST point-data/dynamic` > [example](https://ibf-demo.510.global/docs/#/point-data/PointDataController_uploadDynamicPointData)
   - Used for uploading Glofas station dynamic data
