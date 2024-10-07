@@ -1,5 +1,3 @@
-# API for pipelines
-
 This documentation is meant to make clear to pipeline owners how to exactly call IBF-system's API correctly. 
 - This is relevant both for internal (510) pipeline owners and for external pipeline owners. 
 - This goes further than how to accomplish 1 successful API-call, but aims to make clear which complete "set" of API-calls is needed for a correct working IBF-portal. This differs per disaster-type. 
