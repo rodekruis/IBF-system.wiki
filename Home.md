@@ -2,5 +2,5 @@ This wiki gives more background information on a range of topics that cannot be 
 
 ### Table of Contents
 - [API for pipelines](https://github.com/rodekruis/IBF-system/wiki/API-for-pipelines)
-- [Software architecture](https://github.com/rodekruis/IBF-system/wiki/Software-Architecture)
+- [Software architecture](https://github.com/rodekruis/IBF-system/wiki/Software-architecture)
 - [Glossary](https://github.com/rodekruis/IBF-system/wiki/Glossary)
