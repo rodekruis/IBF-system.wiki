@@ -1,4 +1,4 @@
-# API for pipeline documentation
+# API for pipelines
 
 This documentation is meant to make clear to pipeline owners how to exactly call IBF-system's API correctly. 
 - This is relevant both for internal (510) pipeline owners and for external pipeline owners. 
@@ -223,8 +223,4 @@ TODO
     - Technically a subscenario of `no trigger`, but only the 1st day below trigger, while `old event` lasts for 7 days.
     - Relevance is that on this 1st day a notification to users is sent informing them that the forecast is now below trigger.
     - This happens only for `floods`.
-   
-
-
-
 
