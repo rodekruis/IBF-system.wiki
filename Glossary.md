@@ -20,25 +20,19 @@ the IBF pipelines roughly follow three steps:
 4. send this information to the IBF portal
 Note: the pipelines upload all information regardless of risk, each time they run.
 
-#### **severity**
-A continuous number ∈ [0, 1] representing the potential impact of a certain hazard.
+**severity** - A continuous number ∈ [0, 1] representing the potential impact of a certain hazard.
 
-#### **likelihood**
-A continuous number ∈ [0, 1] representing the probability of a certain hazard to occur.
+**likelihood** - A continuous number ∈ [0, 1] representing the probability of a certain hazard to occur.
 
-#### **risk**
-A linear combination of severity and likelihood.
+**risk** - A linear combination of severity and likelihood.
 
-#### **risk level**
-A discrete classification of risk, e.g. _high_, _medium_ and _low_ risk.
+**risk level** - A discrete classification of risk, e.g. _high_, _medium_ and _low_ risk.
 
-#### **threshold**
-A criterion according to which risk classes are attributed.
+**threshold** - A criterion according to which risk classes are attributed.
 
-#### **alert**
-The action of notifying the user about risk and/or risk class.
+**alert** - The action of notifying the user about risk and/or risk class.
 
-#### **to do list**
+#### TODOS
 - list and rationalize exposure layers
 - move from fixed lead time to continuous time
 - define risk class (country-specific, e.g. high-medium-low) for IBF System
