@@ -47,7 +47,7 @@ graph LR
     M -- Forecast --> A
     backend -.-> |Email alerts| MC
     backend -.-> |WhatsApp alerts| TW
-    KB -.-> |Community notifications / EAP| A
+    KB -.-> |Community notifications / Early actions| A
     backend <--> I
 
     click KB "https://kobo.ifrc.org"
