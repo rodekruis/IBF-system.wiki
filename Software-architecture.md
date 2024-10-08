@@ -13,11 +13,11 @@ graph LR
         V -.-> M
         R -.-> M
 
-        style pipeline fill:transparent,stroke:#cccccc,stroke-width:1px,stroke-dasharray: 10
-        style E fill:transparent,stroke:#FFFFFF,stroke-width:1px
-        style V fill:transparent,stroke:#FFFFFF,stroke-width:1px
-        style R fill:transparent,stroke:#FFFFFF,stroke-width:1px
-        style M fill:transparent,stroke:#FFFFFF,stroke-width:1px
+        style pipeline fill:transparent,stroke:#aaaaaa,stroke-width:1px,stroke-dasharray: 10
+        style E fill:transparent,stroke:#aaaaaa,stroke-width:1px
+        style V fill:transparent,stroke:#aaaaaa,stroke-width:1px
+        style R fill:transparent,stroke:#aaaaaa,stroke-width:1px
+        style M fill:transparent,stroke:#aaaaaa,stroke-width:1px
     end
     subgraph backend
         A{{REST API}}
@@ -29,17 +29,17 @@ graph LR
             click P "https://www.postgresql.org"
             click G "https://geoserver.org"
 
-            style database fill:transparent,stroke:#FFFFFF,stroke-width:1px,stroke-dasharray: 2
-            style P fill:transparent,stroke:#FFFFFF,stroke-width:1px
-            style G fill:transparent,stroke:#FFFFFF,stroke-width:1px
+            style database fill:transparent,stroke:#aaaaaa,stroke-width:1px,stroke-dasharray: 2
+            style P fill:transparent,stroke:#aaaaaa,stroke-width:1px
+            style G fill:transparent,stroke:#aaaaaa,stroke-width:1px
         end
 
         A <--> database
 
         click A "https://ibf.510.global/docs"
 
-        style backend fill:transparent,stroke:#FFFFFF,stroke-width:1px,stroke-dasharray: 10
-        style A fill:transparent,stroke:#FFFFFF,stroke-width:1px
+        style backend fill:transparent,stroke:#aaaaaa,stroke-width:1px,stroke-dasharray: 10
+        style A fill:transparent,stroke:#aaaaaa,stroke-width:1px
     end
 
     I[dashboard]
@@ -58,10 +58,10 @@ graph LR
     click TW "https://www.twilio.com"
     click I "https://ibf.510.global"
 
-    style I fill:transparent,stroke:#FFFFFF,stroke-width:1px
-    style MC fill:transparent,stroke:#FFFFFF,stroke-width:1px
-    style TW fill:transparent,stroke:#FFFFFF,stroke-width:1px
-    style KB fill:transparent,stroke:#FFFFFF,stroke-width:1px
+    style I fill:transparent,stroke:#aaaaaa,stroke-width:1px
+    style MC fill:transparent,stroke:#aaaaaa,stroke-width:1px
+    style TW fill:transparent,stroke:#aaaaaa,stroke-width:1px
+    style KB fill:transparent,stroke:#aaaaaa,stroke-width:1px
 ```
 
 On the left side are input sources,
