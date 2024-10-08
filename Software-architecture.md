@@ -5,18 +5,15 @@ graph LR
 
     subgraph pipeline
         E[(Exposure)]
-        V[(Vulnerability)]
-        R[(Risk)]
+        H[(Hazard)]
         M((Trigger Model))
 
         E -.-> M
-        V -.-> M
-        R -.-> M
+        H -.-> M
 
         style pipeline fill:transparent,stroke:#777777,stroke-width:1px,stroke-dasharray: 10
         style E fill:transparent,stroke:#777777,stroke-width:1px
-        style V fill:transparent,stroke:#777777,stroke-width:1px
-        style R fill:transparent,stroke:#777777,stroke-width:1px
+        style H fill:transparent,stroke:#777777,stroke-width:1px
         style M fill:transparent,stroke:#777777,stroke-width:1px
     end
     subgraph backend
