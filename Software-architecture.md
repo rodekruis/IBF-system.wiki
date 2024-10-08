@@ -7,7 +7,7 @@ graph LR
         E[(Exposure)]
         V[(Vulnerability)]
         R[(Risk)]
-        M((Tigger Model))
+        M((Trigger Model))
 
         E -.-> M
         V -.-> M
