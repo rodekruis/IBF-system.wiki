@@ -13,7 +13,7 @@ graph LR
         V -.-> M
         R -.-> M
 
-        style pipeline fill:transparent,stroke:#FFFFFF,stroke-width:1px,stroke-dasharray: 10
+        style pipeline fill:transparent,stroke:#cccccc,stroke-width:1px,stroke-dasharray: 10
         style E fill:transparent,stroke:#FFFFFF,stroke-width:1px
         style V fill:transparent,stroke:#FFFFFF,stroke-width:1px
         style R fill:transparent,stroke:#FFFFFF,stroke-width:1px
