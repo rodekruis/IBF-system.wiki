@@ -3,6 +3,9 @@ This Wiki gives more background information on a range of topics that cannot be 
 Calling the API from an IBF-pipeline
 - [[API-for-pipeline-documentation]]
 
+Diagrams for internal use
+- [[Internal-diagrams]]
+
 OLD / not-updated content:
 - [[Software-Architecture-Document]]
 - [[System-Glossary-and-Definitions]]
