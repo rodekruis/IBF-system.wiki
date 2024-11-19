@@ -137,8 +137,6 @@ This documentation is meant to make clear to pipeline owners how to exactly call
     - Only exposed `fid`s are uploaded, not the non-exposed ones.
   - Also used for uploading dynamic attributes of `gauges`
     - with `pointDataCategory=gauges` and `key=waterLevel/waterLevelPrevious/waterLevelReference`
-  - [OLD] `/point-data/exposure-status` > [example](https://ibf-demo.510.global/docs/#/point-data/PointDataController_uploadAssetExposureStatus)
-    - This endpoint changed recently, but this old endpoint is kept in for a grace period. Using either one will work. Each has their own input-format though (see example links)
 
 3. `/lines-data/exposure-status` > [example](https://ibf-demo.510.global/docs/#/lines-data/LinesDataController_uploadAssetExposureStatus)
   - Call this to upload a set of exposed line assets (which means `roads` and `buildings` in practice), per `leadTime`.
@@ -190,7 +188,7 @@ TODO
 
   Generally the most important different scenarios are:
   - `trigger` 
-    - (for a certaint `leadTime`) 
+    - (for a certain `leadTime`) 
     is activated by uploading `alert_threshold` with `value`=1 for at least one area on the `defaultAdminLevel`
   - `no trigger`
     - unlike `trigger`, when all areas have `value`=0 for `alert_threshold`
@@ -212,11 +210,6 @@ TODO
 
   There are also sequences of scenarios (e.g. day 1 scenario X + day 2 scenaro Y) with special relevance.
 
-  - `old event`
-    - When there is first a trigger scenario, followed the next day by a non-trigger scenario.
-    - Then the portal goes into `old event` mode. The map shows the current (no trigger) forecast, but the chat-section mentions the event and keeps the early actions manageable.
-    - This lasts until 7 consecutive days below trigger, then the event fully closes. If in the mean time the forecast is above trigger again the event starts up again.
-    - The above is currently mostly (only?) relevant for for daily pipelines
   - `first day below trigger`
     - Technically a subscenario of `no trigger`, but only the 1st day below trigger, while `old event` lasts for 7 days.
     - Relevance is that on this 1st day a notification to users is sent informing them that the forecast is now below trigger.
