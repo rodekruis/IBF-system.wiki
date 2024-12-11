@@ -8,18 +8,16 @@ This pages aims to give an overview of IBF features, especially focused on featu
 
 ### Features per disaster-type
 
-| Features                  | Floods | Flash-floods | Drought | Typhoon | Epidemics* | Heavy rain | 
+| Features                  | Floods | Flash-floods | Drought | Typhoon | Malaria    | Heavy rain | 
 | -----------------         | ------ | ------------ | ------- | ------- | ---------- | ---------- | 
-| 1. Events                 | v      | v            | v       | v       | 1/2**      |            | 
+| 1. Events                 | v      | v            | v       | v       | 1/2*       |            | 
 | 2. Flexible lead times    | v      | v            | v       | v       |            |            | 
 | 3. Event areas            |        | v            |         |         |            |            | 
-
-* Epidemics: Covers both `dengue` and `malaria`. These are 2 different disaster-types, but work exactly the same for all intents and purposes as meant here, and are therefore grouped.
 
 ### Feature explanation
 
 1. Events: Forecast data is grouped into separate events which cover separate parts of the country, and can have different lead times and different severity levels.
-- ** In `epidemics` events are currently used, but not in the way they should. Simply a separate event is uploaded for each pre-defined month (0-month/1-month/2-month). Each month covers the whole country instead of a relevant subpart. Events are not uploaded for a calculated lead time, but instead separately for each lead time.
+- * In `malaria` events are currently used, but not in the way they should. Simply a separate event is uploaded for each pre-defined month (0-month/1-month/2-month). Each month covers the whole country instead of a relevant subpart. Events are not uploaded for a calculated lead time, but instead separately for each lead time.
 
 2. Flexible lead times: Whereas IBF started out as giving off forecasts for one or more fixed lead times only (in line with the EAP), it has now largely evolved to flexible lead times. Any forecast within a specified timeframe can lead to a trigger or warning, also if shorter or longer than the EAP-agreed lead time. 
 - This feature largely aligns in terms of implementation with `Events`.

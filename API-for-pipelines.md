@@ -162,7 +162,7 @@ This documentation is meant to make clear to pipeline owners how to exactly call
 
 TODO
 
-### Epidemics (Malaria/Dengue)
+### Epidemics (Malaria)
 
 TODO
 
@@ -171,7 +171,7 @@ TODO
 - Different disaster-types have different periodic updates:
   - Floods (daily)
   - Heavy rainfall (daily)
-  - Dengue/Malaria (monthly)
+  - Malaria (monthly)
   - Drought (monthly)
   - Typhoon/Flash-floods (6-hourly)
 
