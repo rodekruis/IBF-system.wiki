@@ -69,7 +69,7 @@ This documentation is meant to make clear to pipeline owners how to exactly call
 
 5. `POST event/close-events` > [example](https://ibf-demo.510.global/docs/#/event/EventController_closeEvents)
   - This call closes old events for the given `country` and `disasterType`.
-  - This call must always be mode wheter there are currently alerts or not.
+  - This call must always be made wheter there are currently alerts or not.
 
 6. `POST /admin-area-dynamic-data/raster/{disasterType}` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_postRaster)
   - Used for uploading the flood extent rasters.
@@ -95,7 +95,8 @@ This documentation is meant to make clear to pipeline owners how to exactly call
     - `eventNoLandfallYet` (track is too far away to predict to make landfall or not, can be either trigger or warning)
     - `eventAfterLandfall` (ongoing event, can be either trigger or warning)
 - After event-loop
-  - Make instruction to decide to send email via `POST /notification/send` (see 3. below)
+  - Close old events via `POST /event/close-events` (see 3. below)
+  - Make instruction to decide to send email via `POST /notification/send` (see 4. below)
 
 1. `POST /admin-area-dynamic-data/exposure` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_exposure)
   - See `floods` entry of this endpoint above
@@ -108,7 +109,12 @@ This documentation is meant to make clear to pipeline owners how to exactly call
 2. `POST /typhoon-track` > [example](https://ibf-demo.510.global/docs/#/typhoon-track/TyphoonTrackController_uploadTyphoonTrack)
   - To complete
 
-3. `POST /notification/send` > [example](https://ibf-demo.510.global/docs/#/notification/NotificationController_send) 
+3. `POST event/close-events` > [example](https://ibf-demo.510.global/docs/#/event/EventController_closeEvents)
+  - This call closes old events for the given `country` and `disasterType`.
+  - This call must always be made wheter there are currently alerts or not.
+  - NOTE: pipeline currently does not make this call yet. The same logic is initiated through (4.) as a backup.
+
+4. `POST /notification/send` > [example](https://ibf-demo.510.global/docs/#/notification/NotificationController_send) 
   - See `floods` entry of this endpoint above
 
 ### Flash floods
@@ -121,7 +127,8 @@ This documentation is meant to make clear to pipeline owners how to exactly call
   - Upload exposure data for roads (lines) and buildings (polygons) for this event via `POST /lines-data/dynamic` (see 3. below)
 - After event-loop
   - Upload flood extent raster per `leadTime` via `POST /admin-area-dynamic-data/raster/{disasterType}` (see 4. below)
-  - Make instruction to decide to send email via `POST /notification/send` (see 5. below)
+  - Close old events via `POST /event/close-events` (see 5. below)
+  - Make instruction to decide to send email via `POST /notification/send` (see 6. below)
 
 1. `POST /admin-area-dynamic-data/exposure` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_exposure)
   - See `floods` entry of this endpoint above
@@ -148,7 +155,11 @@ This documentation is meant to make clear to pipeline owners how to exactly call
   - This means that if there are 2 events with the same `leadTime`, they have to be combined in the same flood extent tif-file. And therefore this call is made outside of the event-loop.
   - The flood extent should always be uploaded with the same bounding box, even if the event area is smaller.
 
-5. `POST /notification/send` > [example](https://ibf-demo.510.global/docs/#/notification/NotificationController_send) 
+5. `POST event/close-events` > [example](https://ibf-demo.510.global/docs/#/event/EventController_closeEvents)
+  - This call closes old events for the given `country` and `disasterType`.
+  - This call must always be made wheter there are currently alerts or not.
+
+6. `POST /notification/send` > [example](https://ibf-demo.510.global/docs/#/notification/NotificationController_send) 
   - See `floods` entry of this endpoint above
 
 #### Flash floods specific notes
@@ -160,7 +171,41 @@ This documentation is meant to make clear to pipeline owners how to exactly call
 
 ### Drought
 
-TODO
+NOTE: the below covers all drought countries, except Zimbabwe, which has a separate pipeline and works slightly differently (without `events`/`eventName`). It is to be aligned.
+
+- Pipeline defines events by region and by season, as configured by `droughtForecastSeasons` in [countries.json](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/countries.json).
+  - Each country is divided in 1 or more regions, which has 1 or 2 rainy seasons.
+  - If it it does not rain (enough) in that rainy season, that implies a drought `event`.
+  - `eventName` is set to `<season_name>_<region_name>` as defined in `droughtForecastSeasons`
+- Per region and season:
+  - Only start forecasting at most 3 months in advance. If start of season further away, no event, continue to next.
+  - The `leadTime` is set by the number of months until the start of the season. If the season starts in March and it is now January, `leadTime=2-month`.
+  - Establish if a trigger is predicted for the first month of the season. If so, set `alert_threshold=1` for the appropriate areas. If not, set `alert_threshold=0` for all areas.
+  - Only include the admin-areas that are part of this region, as documented by `droughtAreas` in [countries.json](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/countries.json)
+  - Upload exposure data per admin-area for this event via `POST /admin-area-dynamic-data/exposure` (see 1. below)
+- After event-loop
+  - Upload rainfall forecast raster per `leadTime` via `POST /admin-area-dynamic-data/raster/{disasterType}` (see 2. below)
+  - Close old events via `POST /event/close-events` (see 3. below)
+  - Make instruction to decide to send email via `POST /notification/send` (see 4. below)
+
+1. `POST /admin-area-dynamic-data/exposure` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_exposure)
+  - See `floods` entry of this endpoint above
+  - Indicate no alerts with
+    - with `eventName=null`, `leadTime=1-hour`, upload `alert_threshold=0` and `population_affected` with any value for all admin-areas
+
+2. `/admin-area-dynamic-data/raster/{disasterType}` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_postRaster)
+  - The filename is defined as `rain_rp_<leadTime>_<countryCodeISO3>.tif`.
+  - This means that if there are 2 events with the same `leadTime`, they have to be combined in the same flood extent tif-file. And therefore this call is made outside of the event-loop.
+
+3. `POST event/close-events` > [example](https://ibf-demo.510.global/docs/#/event/EventController_closeEvents)
+  - This call closes old events for the given `country` and `disasterType`.
+  - This call must always be made wheter there are currently alerts or not.
+  - NOTE: pipeline currently does not make this call yet. The same logic is initiated through (4.) as a backup.
+  - NOTE: pipeline currently does not make this call yet. The same logic is initiated through (4.) as a backup.
+
+4. `POST /notification/send` > [example](https://ibf-demo.510.global/docs/#/notification/NotificationController_send) 
+  - See `floods` entry of this endpoint above
+
 
 ### Epidemics (Malaria)
 
