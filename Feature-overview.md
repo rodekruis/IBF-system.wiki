@@ -13,6 +13,8 @@ This pages aims to give an overview of IBF features, especially focused on featu
 | 1. Events                 | v      | v            | v       | v       | 1/2*       |            | 
 | 2. Flexible lead times    | v      | v            | v       | v       |            |            | 
 | 3. Event areas            |        | v            |         |         |            |            | 
+| 4. Breadcrumbs            | v      | v            |         |         |            | v          | 
+
 
 ### Feature explanation
 
@@ -26,3 +28,12 @@ This pages aims to give an overview of IBF features, especially focused on featu
 - In `flash-floods` the event-area is defined as the parent-admin-area.
 - For `floods`, `drought` the intention would be to define the polygon in pipeline as the union shape of all event admin-areas (on default admin level). 
 - For `typhoon` an additional complication is that event-areas can overlap geographically.
+
+4. Breadcrumbs: Indicates whether the portal is navigated through breadcrumbs, as indicated by buttons in the top left of the map.
+- The portal opens on National View with an overview of events in map (but also in chat section), identified by a 'National view' breadcrumb in the map.
+- These events are ideally shown in the map as `event areas` (see feature `3. Event areas`), but otherwise as separate admin-areas within each event. 
+- Subsequently you can zoom in to event-level either via map or chat, which will result in an event breadcrumb being added.
+- Subsequently you can zoom in to admin-area-level, by selecting one admin-area of the event, resulting in yet another breadcrumb being added.
+- If the specific implementation is multi-admin-level, you can zoom in to even deeper admin-levels, reflected by additional breadcrumbs.
+- If a disaster-type does not have breadcrumbs implemented, instead always all admin-levels of the country will be shown, but only the "active" admin-levels will be be enabled/clickable. 
+- NOTE: to implement breadcrumbs for drought/typhoon, first 'event areas' must be implemented. Additionally, because evnets can overlap geographically, it must be made possible to show overlapping event-areas. (Or als alternative: skip National View, and open on 1st event.)
