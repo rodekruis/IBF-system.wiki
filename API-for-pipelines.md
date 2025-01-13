@@ -163,7 +163,9 @@ This documentation is meant to make clear to pipeline owners how to exactly call
   - See `floods` entry of this endpoint above
 
 #### Flash floods specific notes
-- After an event has started, the pipeline will keep uploading it with `leadTime` = `0-hour` for 5 days, without changing the forecast values any more. This means the event will stay visible in the portal long enough to still act upon. NOTE: the pipeline owner could deviate from th number 5, but shouldn't without agreeing first.
+- After an event has started, the pipeline will keep uploading it with `leadTime` = `0-hour` for 5 days, without changing the forecast values any more. This means the event will stay visible in the portal long enough to still act upon.
+  - NOTE 1: If during this period of 5 days, a new or stronger forecast is identified in the same event area with leadTime > 0-hour, this trumps the ongoing event.
+  - NOTE 2: the pipeline owner could deviate from the number 5, but shouldn't without agreeing first.
 - To upload a `warning` instead of a `trigger`, keep everything the same, but make sure that `alert_threshold` = 0 for all areas. NOTE: that it is agreed that warnings are only uploaded for `leadTime` of more than 12 hours. The pipeline owner could deviate from this, but shouldn't without agreeing first.
 - `no-trigger` scenario is uploaded with `leadTime` = `1-hour` and `eventName = NULL` (unlike `warning` above where `eventName` is filled)
 - Only `leadTimes` 1-12/15/18/21/24/48 hours are defined. If the pipeline calculates un unavailable leadTime, this is rounded down.
@@ -176,7 +178,7 @@ NOTE: the below covers all drought countries, except Zimbabwe, which has a separ
 - Pipeline defines events by region and by season, as configured by `droughtForecastSeasons` in [countries.json](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/countries.json).
   - Each country is divided in 1 or more regions, which has 1 or 2 rainy seasons.
   - If it it does not rain (enough) in that rainy season, that implies a drought `event`.
-  - `eventName` is set to `<season_name>_<region_name>` as defined in `droughtForecastSeasons`
+  - `eventName` is set to `<season_name>_<region_name>` as defined in `droughtSeasonRegions`
 - Per region and season:
   - Only start forecasting at most 3 months in advance. If start of season further away, no event, continue to next.
   - The `leadTime` is set by the number of months until the start of the season. If the season starts in March and it is now January, `leadTime=2-month`.
