@@ -30,6 +30,12 @@ This page aims to explain how to update static data in IBF
 - [Swagger endpoint](https://ibf-demo.510.global/docs#/admin-area-data/AdminAreaDataController_uploadCsv)
 - TO BE COMPLETED
 
+### Raster data
+
+- Update static raster data, such as e.g. population raster
+- This is not possible via API at the moment
+- TO BE COMPLETED
+
 ## Updating configuration (admin-only)
 
 TO BE COMPLETED
