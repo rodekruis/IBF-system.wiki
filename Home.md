@@ -6,6 +6,7 @@ This wiki gives more background information on a range of topics that cannot be 
 
 ## Software Architecture
 - [High-level software architecture diagram](https://github.com/rodekruis/IBF-system/wiki/Software-architecture)
+- [Auto-generated back-end module diagram](https://github.com/rodekruis/IBF-system/wiki/Module-diagram)
 - INTERNAL: See Tech Doc for additional internal/Miro diagrams.
 
 ## Guides
