@@ -1,4 +1,4 @@
-## Add new country
+## GUIDE: Add new country
 
 Adding a new country, by definition also involves adding at least 1 disaster-type. Adding additional disaster-types beyond this, can therefore be deduced from the same guideline.
 
@@ -49,7 +49,7 @@ The below guide ASSUMES:
           - same for pre-existing or new layers in [`layer-metadata.json`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/layer-metadata.json), in line with existing examples.
   2. Set up dynamic raster layers
     - This deals with dynamic raster layers, e.g. `flood_extent` for `floods`
-    - In [`layer-metadata.json`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/layer-metadata.json), add `countryCodeISO3` for any pre-existing or new layers with type=`wms`.
+    - In [`layer-metadata.json`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/layer-metadata.json), add `countryCodeISO3` for any pre-existing or new layers with type=`wms`. 
   3. Set up dynamic point layers
     - Currently only example is `typhoon_track` for `typhoon`, which comes with custom modules in code, and is not easily extendable. 
     - NOTE: `dynamic` refers here to the location of the points. Static point data (see point 5) can also have dynamically updated properties (e.g. exposure status), but not the location itself.
@@ -115,6 +115,8 @@ The below guide ASSUMES:
 9. Set up manuals
   - Make video manual: Upload on Youtube + edit link in bit.ly account (see IBF video manuals in Wiki) 
   - Make PDF manual: Upload to https://510ibfsystem.blob.core.windows.net/manuals/IBF%20Manual-<country>-Published.pdf 
+10. Add country-specific settings in code
+  - Add `countryCodeISO3` to [`country-time-zone-mapping.ts`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/api/country/country-time-zone-mapping.ts)
 
 
 ### Add country on production

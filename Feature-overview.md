@@ -43,3 +43,29 @@ This pages aims to give an overview of IBF features, especially focused on featu
 - Now that IBF is (almost) exclusively event-based, there is no need to switch between lead-times anymore, as there is only one lead-time per event.
 - And switching between events can already be done via the chat-section and via the map (i.c.w. breadcrumbs).
 
+
+## Other features
+
+This is a list of features that is not directly of interest because they differ between disaster-types, but is still good to list for overview.
+This list is not exhaustive at the moment.
+
+1. Portal navigation: includes variety of actions to navigate the data in the portal, including:
+  - switch disaster-type
+  - select event via chat, map or timeline
+  - use breadcrumbs
+  - toggle layers in map
+2. Manage early actions
+  - Including: Manage early actions from Kobo
+3. Upload & See community notifications
+4. Email notifications
+5. WhatsApp notifications
+6. Trigger log
+7. User actions
+  - Log in
+  - Log out
+  - Change password
+8. Admin front-end features
+  - Switch mock scenario
+  - Switch country
+  - Trigger log all IBF
+  - Status report
