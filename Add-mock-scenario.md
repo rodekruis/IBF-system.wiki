@@ -52,3 +52,4 @@ NOTE: The setup of the mock data aims to follow the structure of the [API-calls 
     - `<layerName>_<leadTimeUnit>_<countryCodeISO3>`, where `leadTimeUnit` is e.g. `day`/`hour`/`month`
     - UNLESS the mock setup requires different raster layers per `leadTime`, in which case replace `leadTimeUnit` by `leadTime`, e.g. `6-hour`.
   - NOTE: the mock data file you use, should preferably be immediately of the correct bounding box for the country/region, as the Geoserver-layer that is created based on this data bases bounding box on this. So if you do not have the correct data yet, use another raster file of the same country as dummy, and not a copy of another country.
+  - NOTE 2: Since this mock data is not part of the repo, you have to transfer it to remote environments separately.

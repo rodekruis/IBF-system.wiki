@@ -49,7 +49,8 @@ The below guide ASSUMES:
           - same for pre-existing or new layers in [`layer-metadata.json`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/layer-metadata.json), in line with existing examples.
   2. Set up dynamic raster layers
     - This deals with dynamic raster layers, e.g. `flood_extent` for `floods`
-    - In [`layer-metadata.json`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/layer-metadata.json), add `countryCodeISO3` for any pre-existing or new layers with type=`wms`. 
+    - In [`layer-metadata.json`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/layer-metadata.json), add `countryCodeISO3` for any pre-existing or new layers with type=`wms`.
+    - You also need to set up the respective Geoserver layers for this. See point (7) below.
   3. Set up dynamic point layers
     - Currently only example is `typhoon_track` for `typhoon`, which comes with custom modules in code, and is not easily extendable. 
     - NOTE: `dynamic` refers here to the location of the points. Static point data (see point 5) can also have dynamically updated properties (e.g. exposure status), but not the location itself.
@@ -70,8 +71,8 @@ The below guide ASSUMES:
   2. Static raster layers
     - Add any pre-existing or new static admin-area layers in `layers.json` with `type=wms`, in line with other examples.
     - There are no required static layers for a working portal, but typically `population` raster is added.
-    - Include seed-data for every layer
-    - See specific guide: TO DO 
+    - Include seed-data for every layer in the (gitignored) `input` folder in [raster-files](https://github.com/rodekruis/IBF-system/blob/44c75e342e1afc658527b2f01e82acb6d6f23ed7/services/API-service/geoserver-volume/raster-files) folder.
+    - Create a Geoserver layer for each layer, similar to how that is done for dynamic layers in point (7) below.
   3. Static point layers
     - Add any pre-existing or new static point or line layers in 'layers.json' with `type=point`, in line with other examples.
     - Required layers
@@ -81,13 +82,32 @@ The below guide ASSUMES:
   4. Static line layers
     - This currently deals with `roads` and `buildings` in `flash-floods` only, and comes with specific custom code modules.
     - See specific guide: TO DO
-6. Add `Early actions`
+6. Process (dummy) layer descriptions for all added layers and indicators in XLSX 
+  - NOTE: the below is not ideal, but currently needed, as otherwise any changes in `indicator-metadata.json` and `layer-metadata.json` might be overwritten inadvertently.
+  - after adding all indicators and layers, run ['_add-info-popup-xlsx-columns.js`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/_add-info-popup-xlsx-columns.js)
+  - paste the resulting (gitignored) `new-lines.csv` at the bottom of [`layer-popup-info.xlsx`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/layer-popup-info.xlsx)
+  - order all columns again by the first 3 columns (in that order) and save
+  - run ['_convert-layer-info-popup-xlsx-to-json.js`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/_convert-layer-info-popup-xlsx-to-json.js)
+  - open and save `indicator-metadata.json` and `layer-metadata.json` to apply prettier formatting again.
+  - See for more details: [`README.md`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/README.md)
+7. Set up Geoserver
+  - For any `wms` layer in `layer-metadata.json`, you need to set up Geoserver stores and layers for every possible `leadTime`
+  - You need some (mock) data to do this, so see `Mock raster data` in [Add/update mock scenarios to IBF](https://github.com/rodekruis/IBF-system/wiki/Add-mock-scenario) on where to place this.
+  - Subsequently run the mock `trigger` scenario, which automatically creates a file per relevant `leadTime`
+  - Log into the [local Geoserver interface](http://localhost:8081/geoserver)
+  - Create a store per `leadTime` (so for e.g. `drought` this means 12 times, for all months of the year)
+    - with name `<layerName>_<leadTime>_<countryCodeISO3>` 
+    - and pointing to the right location `file:workspaces/ibf-system/ibf-pipeline/output/<subfolder>/<filename.tif>`
+  - Create a layer per store with same name and set the right style under `Publishing`
+  - Test if file is referenced correctly through `Layer Preview` and choosing `OpenLayers` format.
+  - Test if Geoserver layer is correctly found by portal by seeding & mocking and toggling on the respective layer in the portal 
+8. Add `Early actions`
   - Not needed if `enableEarlyActions=false` in `countries.json`
   - Otherwise, add early actions to [EAP-actions.json](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/EAP-actions.json) for right `countryCodeISO3` and `disasterType`
   - `areaOfFocus.id` relates to [areas-of-focus.json](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/areas-of-focus.json)
   - If real data not available yet, dummy data can be added.
   - Note that the `month` property is only applicable if `showMonthlyEapActions=true` in `countries.json`. 
-7. Set up notifications
+9. Set up notifications
   1. Set up email via Mailchimp
     - In Mailchimp 
       - Add a new tag `<countryCodeISO3> Test` to all developer-users in the audience 
@@ -110,12 +130,12 @@ The below guide ASSUMES:
       - Test sending an email by (loading triggered mock data first and) calling the `/api/notification/send` endpoint. 
   2. Set up WhatsApp via Twilio
     - TO DO
-8. Set up country-specific user
+10. Set up country-specific user
   - Add user to [users.json](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/users.json)
-9. Set up manuals
+11. Set up manuals
   - Make video manual: Upload on Youtube + edit link in bit.ly account (see IBF video manuals in Wiki) 
   - Make PDF manual: Upload to https://510ibfsystem.blob.core.windows.net/manuals/IBF%20Manual-<country>-Published.pdf 
-10. Add country-specific settings in code
+12. Add country-specific settings in code
   - Add `countryCodeISO3` to [`country-time-zone-mapping.ts`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/api/country/country-time-zone-mapping.ts)
 
 
