@@ -123,7 +123,7 @@ This documentation is meant to make clear to pipeline owners how to exactly call
 
 - Pipeline defines events by district (admin level 2), with `eventName=<districtName>`
 - Per district:
-  - Establish a trigger event (leadTime < 24-hour) or warning event (leadTime >= 24-hour)
+  - Establish a trigger event (leadTime <= 12-hour) or warning event (leadTime > 12-hour)
   - Upload exposure data per admin-area for this event via `POST /admin-area-dynamic-data/exposure` (see 1. below)
   - Upload exposure data per point of interest for this event via `POST /point-data/dynamic` (see 2. below)
   - Upload exposure data for roads (lines) and buildings (polygons) for this event via `POST /lines-data/dynamic` (see 3. below)
