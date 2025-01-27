@@ -143,12 +143,13 @@ The below guide ASSUMES:
 
 For adding the new country to production, we cannot use seed-scripts like above. Instead, process all the data changes preferably via migration files, or otherwise manualy.
 
-1. Possible to update via API endpoints (manually) or underlying methods (migration files)
-  - Upload country (paste whole countries.json or just the new country)
-    - NOTE: watch out that whenever pasting whole countries.json to always remove first any countries/disaster-types that should be/stay deactivated on production 
-  - Update notification-info (paste whole notification-info.json or just the new country) 
+1. Possible to update via API endpoints (if done manually) or via underlying methods (if done via migration files)
+  - Upload country (paste whole `countries.json` or just the new country)
+    - NOTE: watch out that whenever pasting whole `countries.json` to always remove first any countries/disaster-types that should be/stay deactivated on production 
+  - Update disaster (paste whole `disasters.json` or just the new new/updated disaster)
+  - Update notification-info (paste whole `notification-info.json` or just the new country) 
   - Upload admin-boundaries (once per admin-level) 
-  - NOTE: this may fail for the defaultAdminLevel if there has ever been a trigger event already for this country. If so, find a work 
+    - NOTE: this may fail for the defaultAdminLevel if there has ever been a trigger event already for this country. If so, find a work 
   - Update indicator-metadata and layer-metadata (paste whole *.json) 
   - Update static admin-area data (CSV files) 
   - Update EAP-actions (paste whole json or just the new actions) 
@@ -156,26 +157,5 @@ For adding the new country to production, we cannot use seed-scripts like above.
   - Create new country user and store password in Bitwarden 
 2. Must currently be updated directly in database (manually) or via raw queries (migration files)   
   - Add new country to dunant-user: `INSERT INTO "IBF-app".user_countries("user", country) VALUES('dunant@redcross.nl', '<countryCodeISO3>')`
-  - If applicable: add/update  
-    - disaster
-    - lead-times
-    - areas-of-focus
-
-
-### Other
-
-3. Add static admin-area layers  
-  - Add indicator to indicator-metadata.json 
-  - Add countryCode in country_codes 
-  - If layer should also be shown in middle column: add country to aggregateIndicator as well 
-  - Set dynamic = false 
-  - Set colorBreaks if applicable (check with data-dev for specific classes/breaks) 
-  - Add data to API-service/src/scripts/git-lfs/admin-area-data 
-  - Add section in seed-admin-area-data.ts, in line with existing examples
-  - If it is a static layer that will be updated (like Hotspot and IPC layers Ethiopia), then  
-    - also add the layer to Add layer to API-service/src/api/admin-area-dynamic-data/enum/dynamic-data-unit.ts 
-    - and test the respective pipeline(s) with data-dev 
-
-4. Add dynamic admin-area layers  
 
  

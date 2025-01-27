@@ -54,6 +54,7 @@ This list is not exhaustive at the moment.
   - select event via chat, map or timeline
   - use breadcrumbs
   - toggle layers in map
+  - click on / hover over areas in map
 2. Manage early actions
   - Including: Manage early actions from Kobo
 3. Upload & See community notifications
