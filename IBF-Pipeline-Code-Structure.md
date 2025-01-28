@@ -10,8 +10,8 @@ TODO: Add diagram
 
 Directory structure is recommended as follows, particularly when using Poetry for app packaging. The main pipeline code locates in pipeline-name/pipeline-name and configuration is in config.yaml within the config directory. 
 
-pipeline-name 
 ```
+pipeline-name 
 ├── pyproject.toml 
 ├── README.md 
 ├── .env 
@@ -29,3 +29,4 @@ pipeline-name
 │   └── settings.py 
 ├── tests 
 │   └── __init__.py 
+```
