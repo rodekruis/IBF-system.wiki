@@ -69,3 +69,58 @@ Load class is in charge of connecting a pipeline to various IBF database and dat
 This also includes connections with different API services including sends forecast data to IBF portal via IBF API service.  
 
 Consider hazard event definition from Extract and Forecast above for structuring the upload in this step. A complete API call comprises a set of forecast data of one hazard event. There are various requirements of an upload to the IBF API service for every hazard event scenario (see Class Scenarios). Even no event scenario has some requirements. Read more about requirement for data uploading [API for pipelines · rodekruis/IBF-system Wiki](https://github.com/rodekruis/IBF-system/wiki/API-for-pipelines) and consult IBF SW developers for more details.
+
+## Class Pipeline  
+
+Pipeline is the base class for a data pipeline describing how it can run. It manages order of processes, as well as how the process’ input/output is linked to each other. It calls various components mentioned above like Extract, Forecast, Load to perform the analysis. 
+
+A main method pipeline.run_pipeline() should include these requirements. At the same time, it should bring flexible control over each pipeline step through method arguments.  
+
+## Class Scenarios 
+
+Scenarios class models hazard scenarios by getting mock hazard indication data for specified events (e.g., trigger or alert levels). It uses the provided Pipeline to retrieve necessary data, simulate hazard values, and apply these values to stations or administrative levels based on configurable settings and scenario events. List of hazard-specific scenarios should be discussed and agreed with SW developers. 
+
+The class should cover relevant hazard-specific scenarios in the IBF system (IBF portal).  
+
+Example: In the IBF river flood pipeline, scenarios include: 
+
+```
+nothing: 	no detected event 
+
+trigger-on-lead-time: 	triggered event on a specified lead time 
+
+trigger-after-lead-time: 	triggered event after a specified lead time 
+
+trigger-before-lead-time: 	triggered event before a specified lead time 
+
+trigger-multiple-on-lead-time: simultaneously two or more stations trigger on a specific lead time 
+
+alert: 	low/medium event detected (no specific lead time) 
+
+alert-multiple: 	simultaneously multiple low/medium events 
+
+trigger-and-alert: 	simultaneously triggered event and low/medium event  
+
+trigger-and-alert-multiple: 	simultaneously triggered event and multiple low/medium events 
+
+trigger-multiple-and-alert-multiple: simultaneously multiple triggered events and multiple low/medium events 
+```
+
+## Class Data 
+
+Data is where the data model of the pipeline is defined. In this class there are 2 levels of data: DataUnit and DataSet. DataUnit is dedicated for the 2 standard data in an IBF data pipeline : administrative areas and hazard forecast. Finally, we define DataSet, i.e. collection of data units, and PipelineDataSet , i.e. collection of data sets. It also includes methods that can be call to get or upsert data within a data unit during processing. 
+
+Example : For the flood pipeline, the base class is either AdminDataUnit (administrative divisions) or StationDataUnit (GloFAS “stations” a.k.a. “reporting points”).  For each, we then define a class for river discharge data, a class for forecast data (trigger yes/no, etc.) and a class for trigger thresholds, which inherit from the base class. PipelineDataSet wraps all data units through every step of the pipeline. 
+
+## Classes Settings and Secrets 
+
+Settings and Secrets are responsible for loading settings to a pipeline run from the configuration file (see Configuration section) and customized secret file (see Secrets section). Since IBF data pipelines share the same set of supporting resources, Settings and Secrets classes could be reused through all pipelines. 
+
+## Detailed configuration and secrets 
+
+Configuration is a data serialisation file (.yaml) locating in config directory. The file contains customized settings such as country specific settings such as lead time, alert level definition (thresholds, probabilities), administrative division levels of interest, etc. It also specifies data source URLs, names of storage locations, etc. This configuration should be the only place in a data pipeline where customized setting is stored. 
+
+Secrets consist of credentials to supporting resources and to IBF portal. It can be stored as environment variables in .env or similar file. Check in the class Secrets to see what secrets data file format is supported. Secret file should never be included in public commits. 
+
+Contact IBF SW developers or AA Data specialist to obtain necessary secrets for development and testing. 
+
