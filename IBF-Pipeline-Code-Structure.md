@@ -61,3 +61,11 @@ Similarly to Extract, Forecast class consists of multiple methods/functions to s
 Load class can also be initiated within this class to pull from or send data to IBF relevant storage location. Data class is also called to structure data model through transformation processes. 
 
 Example: In the IBF river flood pipeline, Forecast checks if the extracted GloFAS river discharge per administrative area per GloFAS station exceeds its threshold, identify flood extent scenario and calculate exposure and vulnerability. The threshold(s), exposure and vulnerability data are stored in IBF database and IBF data storage that is pulled by Load to the pipeline for the calculation. 
+
+## Class Load 
+
+Load class is in charge of connecting a pipeline to various IBF database and data storages (supporting resources). It includes methods that can be call to execute downloading and uploading data during the process steps. Since IBF data pipelines share the same set of supporting resources, this class could be reused. 
+
+This also includes connections with different API services including sends forecast data to IBF portal via IBF API service.  
+
+Consider hazard event definition from Extract and Forecast above for structuring the upload in this step. A complete API call comprises a set of forecast data of one hazard event. There are various requirements of an upload to the IBF API service for every hazard event scenario (see Class Scenarios). Even no event scenario has some requirements. Read more about requirement for data uploading [API for pipelines · rodekruis/IBF-system Wiki](https://github.com/rodekruis/IBF-system/wiki/API-for-pipelines) and consult IBF SW developers for more details.
