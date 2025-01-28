@@ -1,0 +1,1 @@
+This page describes the process, reference software architecture and coding requirements for developing an IBF System Data Pipeline.
