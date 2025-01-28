@@ -30,3 +30,15 @@ pipeline-name
 ├── tests 
 │   └── __init__.py 
 ```
+
+## Class Extract 
+
+**Extract** performs extracting external raw data of hazard indicator(s) from one or multiple sources by geographical area of interest. 
+
+This **Extract** class consists of multiple methods/functions to serve the data extracting. These methods/functions could vary depends on data type format of the hazard indicator(s). Not matters methods/functions embodied, a main method encapsulate sub extraction processes **extract.get_data()**. 
+
+Note that hazard event should be clearly defined from the beginning as in this Extract step as well as following. See this document [API for pipelines · rodekruis/IBF-system Wiki](https://github.com/rodekruis/IBF-system/wiki/API-for-pipelines) for definitions of hazard event per hazard type. 
+
+Load class can be initiated within this class to pull data (like administrative divisions) from or send extracted data to IBF relevant storage locations. Data class is also called to structure data model through extraction processes. 
+
+Example: In the IBF river flood pipeline, **Extract** calculates GloFAS river discharge per administrative areas per GloFAS station. The administrative area data is stored in a database that is pulled by Load to the pipeline for the calculation.
