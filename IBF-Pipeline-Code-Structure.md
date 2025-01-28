@@ -42,3 +42,22 @@ Note that hazard event should be clearly defined from the beginning as in this E
 Load class can be initiated within this class to pull data (like administrative divisions) from or send extracted data to IBF relevant storage locations. Data class is also called to structure data model through extraction processes. 
 
 Example: In the IBF river flood pipeline, **Extract** calculates GloFAS river discharge per administrative areas per GloFAS station. The administrative area data is stored in a database that is pulled by Load to the pipeline for the calculation.
+
+
+## Class Forecast (Transform)
+
+For an impact-based forecasting pipelines, Transform can be changed into Forecast to match with IBF data pipeline purposes. Forecast should perform the follows: 
+
+- checks if the extracted hazard indication data exceeds given thresholds  
+
+- identifies probability, severity levels of the hazard 
+
+- calculate extent of the hazard 
+
+- calculate exposure and vulnerability of the hazard 
+
+Similarly to Extract, Forecast class consists of multiple methods/functions to serve the data extracting, of which a main method encapsulate sub transformation processes forecast.compute_forecast(). Consider hazard event definition from Extract above for structuring the analysis in this step. 
+
+Load class can also be initiated within this class to pull from or send data to IBF relevant storage location. Data class is also called to structure data model through transformation processes. 
+
+Example: In the IBF river flood pipeline, Forecast checks if the extracted GloFAS river discharge per administrative area per GloFAS station exceeds its threshold, identify flood extent scenario and calculate exposure and vulnerability. The threshold(s), exposure and vulnerability data are stored in IBF database and IBF data storage that is pulled by Load to the pipeline for the calculation. 
