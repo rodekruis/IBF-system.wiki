@@ -4,9 +4,10 @@ These requirements is consistently modular, reusable, and can be adapted to vari
 
 2. **Structure design**: object-oriented programming should be adopted to structure a pipeline to organize structurally data and methods that manipulate that data. 
 
-Combining both, each process should be a dedicated class that consists of necessary functions supporting that process. Visually, a generic data pipeline is depicted in Figure x. 
+Combining both, each process should be a dedicated class that consists of necessary functions supporting that process. Visually, a generic data pipeline is depicted in Figure 1. 
 
 ![image](https://github.com/user-attachments/assets/bbe5f9d6-63aa-4e42-9fbc-f8f3c05c39cd)
+Figure 1: Generic IBF data pipeline diagram 
 
 TODO: Make this diagram easy editable by re-drawing this image into a draw.io PNG (for example) and store inside this Wiki Repo, instead of copy-pasting the diagram from an internal Miro Board. 
 
