@@ -6,7 +6,9 @@ These requirements is consistently modular, reusable, and can be adapted to vari
 
 Combining both, each process should be a dedicated class that consists of necessary functions supporting that process. Visually, a generic data pipeline is depicted in Figure x. 
 
-TODO: Add diagram
+![image](https://github.com/user-attachments/assets/bbe5f9d6-63aa-4e42-9fbc-f8f3c05c39cd)
+
+TODO: 
 
 Directory structure is recommended as follows, particularly when using Poetry for app packaging. The main pipeline code locates in pipeline-name/pipeline-name and configuration is in config.yaml within the config directory. 
 
