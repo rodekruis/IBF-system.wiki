@@ -8,7 +8,7 @@ Combining both, each process should be a dedicated class that consists of necess
 
 ![image](https://github.com/user-attachments/assets/bbe5f9d6-63aa-4e42-9fbc-f8f3c05c39cd)
 
-TODO: 
+TODO: Make this diagram easy editable by re-drawing this image into a draw.io PNG (for example) and store inside this Wiki Repo, instead of copy-pasting the diagram from an internal Miro Board. 
 
 Directory structure is recommended as follows, particularly when using Poetry for app packaging. The main pipeline code locates in pipeline-name/pipeline-name and configuration is in config.yaml within the config directory. 
 
