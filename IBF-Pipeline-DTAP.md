@@ -12,6 +12,8 @@ DTAP [Development, Testing, Acceptance and Production](https://en.wikipedia.org/
 
 5. Logic apps should have at least 2 copies, prod and dev correspondingly to production and to development/testing. 
 
+## Process
+
 ### Development and Testing 
 
 GitHub branch: dev  
