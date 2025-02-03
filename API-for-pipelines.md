@@ -222,7 +222,6 @@ TODO
 
 - Different disaster-types have different periodic updates:
   - Floods (daily)
-  - Heavy rainfall (daily)
   - Malaria (monthly)
   - Drought (monthly)
   - Typhoon/Flash-floods (6-hourly)
