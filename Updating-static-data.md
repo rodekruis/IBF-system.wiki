@@ -13,6 +13,7 @@ This page aims to explain how to update static data in IBF
   - This API-call will first remove all existing entries for the same `countryCodeISO3` and `pointDataCategory`
   - Static points might be related to pipelines, in case the pipeline uploads e.g. an exposure status of the point (MWI flash-floods) or forecast data about Glofas stations (floods). Make sure that in this case the identifiers of the updated data in IBF-Portal match with the data used in the pipelines.  
   - When uploading new data, all existing data for the given `countryCodeISO3` and `pointDataCategory` will be set to `active:false` but will stay in the database. This way also the dynamic data associated with these assets can stay in the database.
+  - On **GloFAS stations**: DO NOT inadvertently update existing Glofas station coordinates from the original source, because a manual correction to these coordinates has been made. 
 
 ### Lines/polygon data
 
