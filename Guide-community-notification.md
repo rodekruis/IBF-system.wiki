@@ -21,7 +21,7 @@ IBF allows to have a `community_notifications` layer which can be filled via a s
 5. Update the `description` of the `community_notifications` layer in `layer-metadata.json`, which references an exact link to all uploaded data.
 6. The community notification upload leads to a WhatsApp notification by IBF System.
   - Make sure that `notification-info.json` contains a `whatsappMessage.<disasterType>.community-notification` entry for the correct `disasterType` and `countryCodeISO3`.
-  - To locally test the WhatsApp message, see the [guide on WhatsApp notifications](Guide-whatsapp-notifications.md)
+  - To locally test the WhatsApp message, see the [guide on WhatsApp notifications](https://github.com/rodekruis/IBF-system/wiki/Guide-whatsapp-notifications)
 
 ### Use the feature
 1. Create a new datapoint by either using the form or the `POST /point-data/community-notifications` endpoint.
