@@ -8,13 +8,13 @@ This pages aims to give an overview of IBF features, especially focused on featu
 
 ### Features per disaster-type
 
-| Features                              | Floods | Flash-floods | Drought | Typhoon | Malaria    | Heavy rain | 
-| -----------------                     | ------ | ------------ | ------- | ------- | ---------- | ---------- | 
-| 1. Events                             | v      | v            | v       | v       | 1/2*       |            | 
-| 2. Flexible lead times                | v      | v            | v       | v       |            |            | 
-| 3. Event areas                        |        | v            |         |         |            |            | 
-| 4. Breadcrumbs                        | v      | v            |         |         |            | v          | 
-| 5. Non-interactive timeline           | v      | v            |         |         |            |            |
+| Features                              | Floods | Flash-floods | Drought | Typhoon | Malaria    |
+| -----------------                     | ------ | ------------ | ------- | ------- | ---------- |
+| 1. Events                             | v      | v            | v       | v       | 1/2*       |
+| 2. Flexible lead times                | v      | v            | v       | v       |            |
+| 3. Event areas                        |        | v            |         |         |            |
+| 4. Breadcrumbs                        | v      | v            |         |         |            |
+| 5. Non-interactive timeline           | v      | v            |         |         |            |
 
 
 ### Feature explanation
