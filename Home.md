@@ -19,6 +19,9 @@ This wiki gives more background information on a range of topics that cannot be 
 - [Use WhatsApp notifications](https://github.com/rodekruis/IBF-system/wiki/Guide-whatsapp-notifications)
 - [[How to develop an IBF System Data Pipeline]]
 
+## Testing
+- Creating and Maintaining E2E test with "Azure Test Plan"
+
 
 
 
