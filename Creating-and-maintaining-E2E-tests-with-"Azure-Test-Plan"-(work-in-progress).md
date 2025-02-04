@@ -100,7 +100,7 @@ This helps testers understand which tests to work on during feature implementati
 
 ## Writing E2E Tests
 
-Most readers of this guide are likely familiar with writing automated tests. You can find more information [here](https://github.com/global-121/121-platform/blob/main/e2e/README.md). However, one crucial point to emphasize is adding relevant **Test IDs** to test titles.  
+Most readers of this guide are likely familiar with writing automated tests. You can find more information [here](https://github.com/rodekruis/IBF-system/tree/master/tests/e2e). However, one crucial point to emphasize is adding relevant **Test IDs** to test titles.  
 
 **Why Add Test IDs?**
 - Makes it easier to locate and edit tests.  
