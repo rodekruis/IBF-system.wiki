@@ -45,21 +45,20 @@ Before you start adding tests in Azure Test Plan, ensure that the relevant test 
 1. Clicking the three dots next to the relevant suite (if it already exists).  
 2. Selecting **“New Suite” > “Static Suite”**.  
 3. Giving it an appropriate name.  
-<img width="1508" alt="Add new test suite" src="https://github.com/user-attachments/assets/35d3f533-d7d2-40fa-912b-84c6df1029dd">
+<img width="1508" alt="Add tests in az test plan" src="https://github.com/user-attachments/assets/b19f9f68-91bc-45f2-8ddc-c19c9ff1d309" />
 
 
 ### Modes of Adding Tests
 There are two modes for adding tests in Azure Test Plan:  
 1. **“Grid” Mode**: Best for adding multiple tests at once.  
-<img width="1508" alt="Screenshot 2024-11-28 at 5 52 13 PM" src="https://github.com/user-attachments/assets/e36e51a1-a23b-421d-be7f-eb308a967f7a">
+<img width="1508" alt="Grid View button" src="https://github.com/user-attachments/assets/24db5087-9656-44f5-b5f9-e401287edc4c" />
 
 ---
 
-<img width="1507" alt="Screenshot 2024-11-28 at 5 53 55 PM" src="https://github.com/user-attachments/assets/8fc7e6b4-e7fa-4bed-a088-c8a5ff955636">
+<img width="1508" alt="Grid view" src="https://github.com/user-attachments/assets/8cbc6576-01de-4dc8-82d3-4374bf26f34d" />
 
 2. **“New Test Case” Mode**: Ideal for adding individual tests one at a time.
-<img width="1508" alt="Screenshot 2024-11-28 at 5 55 37 PM" src="https://github.com/user-attachments/assets/3bc02108-9ebe-42bb-83ce-d98c3f16f55b">
-
+<img width="1508" alt="New test case" src="https://github.com/user-attachments/assets/89cf97d6-df42-49bd-8e59-86dee60880fd" />
 
 
 ### Rules for Adding New Test Cases
@@ -71,23 +70,16 @@ When adding test cases, ensure the following:
 
 ### Tag Examples
 - General Tags: `to be automated`, `automated`, `api`, `k6`, `manual`.  
-- Project Tags: `Portalicious`, `safaricom`, `intersolve`, etc.  
+- Example Project Tags: `ethiopia`, `floods`, `uganda`, etc.  
 
-If an E2E test is going to be automated and relates to Portalicious, use tags like `to be automated` and `Portalicious`. Once automated, update the tag to `automated`.
+If an E2E test is going to be automated and relates to Uganda, use tags like `to be automated` and `ethiopia`. Once automated, update the tag to `automated`.
 
-<img width="629" alt="Screenshot 2024-11-28 at 6 07 28 PM" src="https://github.com/user-attachments/assets/682d93d3-c691-4d9a-be8a-eddef2e72a6b">
-
-Example of tagging for k6 test:
-
-<img width="629" alt="Screenshot 2024-11-28 at 6 08 19 PM" src="https://github.com/user-attachments/assets/1109c58a-8ae5-4960-841c-6a6c4501b6ca">
-
+<img width="629" alt="Tag project" src="https://github.com/user-attachments/assets/fb3c4f58-51b4-4ff3-8746-659a607ac0c1" />
 
 ### Formatting Tips
 - If adding test cases directly in Azure Test Plan, formatting issues are rare.  
 - If copying from external sources, such as a document with a dark background:  
-  1. Paste the content into a plain-text editor (e.g., Word, Pages).  
-  2. Remove any background colors.  
-  3. Adjust the text color for readability on both light and dark backgrounds (e.g., use blue like `#1175FF`).  
+  1. Paste the content into test case editor in Azure with key combination (mac: cmd + shift + v) to remove formatting  
 
 ### Linking Test Cases
 When possible link test cases to relevant PBIs, Tasks, or Bugs.
@@ -96,13 +88,11 @@ You can do so in two different ways:
 
 1. From the test case: Attach the PBI under the **“Tests”** field. 
  
-<img width="474" alt="Screenshot 2024-11-28 at 6 16 25 PM" src="https://github.com/user-attachments/assets/fdbcf7d4-9f41-450b-9492-49453c5093f5">
-
+<img width="474" alt="Tests" src="https://github.com/user-attachments/assets/36b890d8-523a-4d2d-973f-140e50dfe424" />
 
 2. From the PBI: Attach the test case under **“Tested by”**.  
 
-<img width="474" alt="Screenshot 2024-11-28 at 6 17 12 PM" src="https://github.com/user-attachments/assets/10996433-2a8f-4c85-b0cf-a9acb6d41ef0">
-
+![Tested by](https://github.com/user-attachments/assets/5839f1a2-2d0d-4fea-acb8-a1f4fcc22045)
 
 This helps testers understand which tests to work on during feature implementation.
 
@@ -118,13 +108,21 @@ Most readers of this guide are likely familiar with writing automated tests. You
 - Facilitates generating test reports in Azure Test Plan.
 
 ```ts
-test('[27493] Navigate to programme', async ({ page }) => {
-  const homePage = new HomePage(page);
+test('[33020] Info icon should open popover on click', async ({ page }) => {
+  const { dashboard } = pages;
+  const { userState, map } = components;
 
-  await test.step('Should open PAs for registration', async () => {
-    await homePage.navigateToProgramme(NLRCProgram.titlePortal.en);
-  });
-});
+  if (!dashboard || !userState || !map) {
+      throw new Error('pages and components not found');
+    }
+
+    // Navigate to disaster type the data was mocked for
+    await dashboard.navigateToDisasterType(disasterType);
+    // Assertions
+    await userState.headerComponentIsVisible({
+      countryName: NoTriggerDataSet.CountryName,
+    });
+};
 ```
 
 ---
@@ -149,6 +147,7 @@ Keeping tests up-to-date is essential for a well-functioning testing process.
 3. Add additional clauses
 4. **"Run query"**
 
-<img width="1509" alt="Screenshot 2024-11-28 at 6 40 58 PM" src="https://github.com/user-attachments/assets/a7f585ad-6d04-4283-aefb-436f87067ac4">
+![Query](https://github.com/user-attachments/assets/9ac15bf7-ed10-4336-9813-603b7d568e16)
 
 ---
+
