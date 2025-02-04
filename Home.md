@@ -20,7 +20,7 @@ This wiki gives more background information on a range of topics that cannot be 
 - [[How to develop an IBF System Data Pipeline]]
 
 ## Testing
-- [Creating and maintaining E2E tests with "Azure Test Plan" (work in progress)](https://github.com/rodekruis/IBF-system/wiki/Creating-and-maintaining-E2E-tests-with-%22Azure-Test-Plan%22-(work-in-progress))
+- [Creating and maintaining E2E tests with "Azure Test Plan" (work in progress)](https://github.com/rodekruis/IBF-system/wiki/Creating-and-maintaining-E2E-tests-with-%22Azure-Test-Plan)
 
 
 
