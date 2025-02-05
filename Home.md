@@ -3,11 +3,7 @@ This wiki gives more background information on a range of topics that cannot be 
 ## IBF explained
 - [Glossary](https://github.com/rodekruis/IBF-system/wiki/Glossary)
 - [Feature overview per disaster-type](https://github.com/rodekruis/IBF-system/wiki/Feature-overview)
-
-## Software Architecture
-- [High-level software architecture diagram](https://github.com/rodekruis/IBF-system/wiki/Software-architecture)
-- [Auto-generated back-end module diagram](https://github.com/rodekruis/IBF-system/wiki/Module-diagram)
-- INTERNAL: See Tech Doc for additional internal/Miro diagrams.
+- [Software architecture](https://github.com/rodekruis/IBF-system/wiki/Software-architecture)
 
 ## Guides
 - API documentation
