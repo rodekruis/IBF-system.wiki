@@ -4,6 +4,7 @@ This wiki gives more background information on a range of topics that cannot be 
 - [Glossary](https://github.com/rodekruis/IBF-system/wiki/Glossary)
 - [Feature overview per disaster-type](https://github.com/rodekruis/IBF-system/wiki/Feature-overview)
 - [Software architecture](https://github.com/rodekruis/IBF-system/wiki/Software-architecture)
+- [E2E tests with Azure Test Plan](https://github.com/rodekruis/IBF-system/wiki/E2E-tests-with-Azure-Test-Plan)
 
 ## Guides
 - API documentation
@@ -14,11 +15,3 @@ This wiki gives more background information on a range of topics that cannot be 
 - [Use community notification feature](https://github.com/rodekruis/IBF-system/wiki/Guide-community-notification)
 - [Use WhatsApp notifications](https://github.com/rodekruis/IBF-system/wiki/Guide-whatsapp-notifications)
 - [[How to develop an IBF System Data Pipeline]]
-
-## Testing
-- [E2E tests with Azure Test Plan](https://github.com/rodekruis/IBF-system/wiki/E2E-tests-with-Azure-Test-Plan)
-
-
-
-
-
