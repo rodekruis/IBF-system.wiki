@@ -74,3 +74,50 @@ On the right are the user interfaces,
 1. Users receive [email alerts](https://mailchimp.com) when a hazard is forecasted.
 2. Users receive [WhatsApp alerts](https://www.twilio.com) when a hazard is forecasted.
 3. Users can view the forecast on the [dashboard](https://ibf.510.global).
+
+### API-service modules
+
+This module dependency graph was generated using [nestjs-spelunker](https://github.com/jmcdo29/nestjs-spelunker). It visualizes the NestJS modules in [API-service](https://github.com/rodekruis/IBF-system/tree/master/services/API-service).
+
+```mermaid
+graph LR
+  EapActionsModule-->UserModule
+  UserModule-->LookupModule
+  WaterpointsModule-->UserModule
+  WaterpointsModule-->CountryModule
+  CountryModule-->UserModule
+  AdminAreaModule-->UserModule
+  AdminAreaModule-->EventModule
+  EventModule-->UserModule
+  EventModule-->CountryModule
+  EventModule-->EapActionsModule
+  EventModule-->TyphoonTrackModule
+  TyphoonTrackModule-->UserModule
+  AdminAreaModule-->CountryModule
+  AdminAreaDynamicDataModule-->UserModule
+  AdminAreaDynamicDataModule-->EventModule
+  AdminAreaDynamicDataModule-->CountryModule
+  AdminAreaDynamicDataModule-->AdminAreaModule
+  DisasterTypeModule-->UserModule
+  MetadataModule-->UserModule
+  MetadataModule-->CountryModule
+  MetadataModule-->EventModule
+  PointDataModule-->UserModule
+  PointDataModule-->WhatsappModule
+  WhatsappModule-->LookupModule
+  WhatsappModule-->EventModule
+  WhatsappModule-->NotificationContentModule
+  NotificationContentModule-->EventModule
+  NotificationContentModule-->AdminAreaDynamicDataModule
+  NotificationContentModule-->AdminAreaDataModule
+  AdminAreaDataModule-->UserModule
+  NotificationContentModule-->AdminAreaModule
+  LinesDataModule-->UserModule
+  NotificationModule-->UserModule
+  NotificationModule-->EventModule
+  NotificationModule-->AdminAreaDynamicDataModule
+  NotificationModule-->WhatsappModule
+  NotificationModule-->NotificationContentModule
+  NotificationModule-->TyphoonTrackModule
+  CronjobModule-->AdminAreaDynamicDataModule
+```
