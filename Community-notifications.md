@@ -1,5 +1,3 @@
-## GUIDE: Use community notification feature
-
 IBF allows to have a `community_notifications` layer which can be filled via a specific Kobo-form. The Kobo instances used by 510's IBF-system can be found in the internal Tech Doc. This guide allows how to set this up and work with it.
 
 ### Set up a form
