@@ -7,11 +7,9 @@ This wiki gives more background information on a range of topics that cannot be 
 - [E2E tests with Azure Test Plan](https://github.com/rodekruis/IBF-system/wiki/E2E-tests-with-Azure-Test-Plan)
 
 ## Guides
-- API documentation
-  - [API for pipelines](https://github.com/rodekruis/IBF-system/wiki/API-for-pipelines)
-  - [Updating static data](https://github.com/rodekruis/IBF-system/wiki/Updating-static-data)
-- [Adding a new country to IBF](https://github.com/rodekruis/IBF-system/wiki/Add-country)
-- [Add/update mock scenarios to IBF](https://github.com/rodekruis/IBF-system/wiki/Add-mock-scenario)
-- [Use community notification feature](https://github.com/rodekruis/IBF-system/wiki/Guide-community-notification)
-- [Use WhatsApp notifications](https://github.com/rodekruis/IBF-system/wiki/Guide-whatsapp-notifications)
-- [[How to develop an IBF System Data Pipeline]]
+- [[Add country]]
+- [[Add mock scenario]]
+- [[Add static data]]
+- [[Community notifications]]
+- [[WhatsApp notifications]]
+- [[Create a pipeline]]
