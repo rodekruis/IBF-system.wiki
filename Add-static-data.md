@@ -1,3 +1,12 @@
+## Table of Contents
+1. [Point data](#point-data)
+2. [Line data](#line-data)
+3. [Admin area data](#admin-area-data)
+4. [Raster data](#raster-data)
+5. [Update configuration](#update-configuration)
+
+---
+
 ### Point data
 
 - Static point data can be updated via an API-call 
@@ -11,7 +20,7 @@
   - When uploading new data, all existing data for the given `countryCodeISO3` and `pointDataCategory` will be set to `active:false` but will stay in the database. This way also the dynamic data associated with these assets can stay in the database.
   - On **GloFAS stations**: DO NOT inadvertently update existing Glofas station coordinates from the original source, because a manual correction to these coordinates has been made. 
 
-### Lines/polygon data
+### Line data
 
 - The current only examples of this are roads and buildings in Malawi Flash-floods
 - [Swagger endpoint](https://ibf-demo.510.global/docs#/lines-data/LinesDataController_uploadCsv) > Also used for polygon data, even though it's called 'lines-data'
@@ -21,21 +30,17 @@
 - same Notes as above for `Point data`
 
 
-### Admin-area data
+### Admin area data
 
 - Update static admin-area data, such as e.g. population per admin-area. 
 - [Swagger endpoint](https://ibf-demo.510.global/docs#/admin-area-data/AdminAreaDataController_uploadCsv)
-- TO BE COMPLETED
 
 ### Raster data
 
 - Update static raster data, such as e.g. population raster
 - This is not possible via API at the moment
-- TO BE COMPLETED
 
-## Updating configuration (admin-only)
-
-TO BE COMPLETED
+## Update configuration (admin only)
 
 In addition to static data, configuration data can also be updated via API. This involves:
 - [admin areas](https://ibf-demo.510.global/docs#/admin-areas/AdminAreaController_addOrUpdateAdminAreas)
@@ -46,7 +51,7 @@ In addition to static data, configuration data can also be updated via API. This
 - [indicator metadata](https://ibf-demo.510.global/docs#/metadata/MetadataController_addOrUpdateIndicators)
 - [layer metadata](https://ibf-demo.510.global/docs#/metadata/MetadataController_addOrUpdateLayers)
 
-In addition there are some settings, which can currently not be updated via API yet.
+In addition, there are some settings, which can currently not be updated via API yet.
 - disaster settings
 - lead times
 - areas of focus
