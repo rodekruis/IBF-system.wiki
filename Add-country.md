@@ -129,7 +129,7 @@ To add a country, we must choose a supported [disaster type](https://github.com/
     - PDF manual: Upload to https://510ibfsystem.blob.core.windows.net/manuals/IBF%20Manual-<country>-Published.pdf 
 12. Update country-specific code. Add `countryCodeISO3` to [`country-time-zone-mapping.ts`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/api/country/country-time-zone-mapping.ts).
 
-### To add a country on a production instance
+### Add to production
 
 To add a new country in a production instance, we must not use seed scripts as they will overwrite production configurations. Instead, process all the data changes preferably via migration files, or manually using API endpoints,
 1. Upload country (paste whole `countries.json` or just the new country)
