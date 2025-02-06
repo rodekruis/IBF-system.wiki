@@ -12,5 +12,6 @@ The goal of this guide is to bring consistency throughout all IBF Pipelines, hav
 
 [[IBF Pipeline Supporting Resources]]
 
+[[API for pipelines]]
 
 
