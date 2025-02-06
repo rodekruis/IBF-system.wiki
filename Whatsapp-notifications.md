@@ -1,5 +1,3 @@
-## GUIDE: Use WhatsApp notifications
-
 IBF allows to send WhatsApp notifications
 - for trigger/warning alerts, so equivalent to email notifications
 - for new community notifications (see [guide on community notfications](https://github.com/rodekruis/IBF-system/wiki/Guide-whatsapp-notifications))
