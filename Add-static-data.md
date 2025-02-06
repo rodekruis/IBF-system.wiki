@@ -3,7 +3,7 @@
 2. [Line data](#line-data)
 3. [Admin area data](#admin-area-data)
 4. [Raster data](#raster-data)
-5. [Update configuration](#update-configuration)
+5. [Update configuration](#update-configuration-admin-only)
 
 ---
 
