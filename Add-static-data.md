@@ -1,7 +1,3 @@
-This page aims to explain how to update static data in IBF
-
-## Updating static data 
-
 ### Point data
 
 - Static point data can be updated via an API-call 
