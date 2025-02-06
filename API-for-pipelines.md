@@ -3,6 +3,20 @@ This documentation is meant to make clear to pipeline owners how to exactly call
 - This goes further than how to accomplish 1 successful API-call, but aims to make clear which complete "set" of API-calls is needed for a correct working IBF-portal. This differs per disaster-type. 
 - It also aims to make clear which different scenarios there are. This also differs per disaster type. There is always at least 'trigger' vs. 'no trigger'. But for example disaster type 'typhoon' contains 'event below trigger', 'event without landfall', etc.
 
+
+---
+
+## Table of Contents
+1. [Flood](#flood)
+2. [Typhoon](#typhoon)
+3. [Flash flood](#flash-flood)
+4. [Drought](#drought)
+5. [Timing](#timing)
+6. [Scenarios](#scenarios)
+
+---
+
+
 ### Flood
 
 #### Structure outline
