@@ -1,36 +1,45 @@
-This page aims to give an overview of features in IBF, focussing on features that vary by disaster type.
-- Features are often implemented for a specific disaster type. Eventually, we align other disaster types with the feature.
-- A feature may not apply to a certain disaster type.
+This page gives an overview of features in IBF.
+
+## Feature overview
 
 ### Features per disaster type
 
+These are features that are currently implemented for some disaster-types, but not all. The goal is to implement IBF-wide. 
+
 \# | feature | flood | Flash flood | drought | typhoon | malaria
 --- | --- | --- | --- | --- | --- | ---
-1 | [Events](#1-events) | v | v | v | v | 1/2*
+1 | [Events](#1-events) | v | v | v | v | *
 2 | [Lead times](#2-lead-times) | v | v | v | v |
 3 | [Event areas](#3-event-areas) | | v | | |
 4 | [Breadcrumbs](#4-breadcrumbs) | v | v | | |
 5 | [Timeline](#5-timeline) | v | v | | |
-6 | [Dashboard navigation](#6-dashboard-navigation) | v | v | v | v | v
-7 | [Early Actions](#7-early-actions) | v | v | v | v | v
-8 | [Community notifications](#8-community-notifications) | v | v | v | v | v
-9 | [Email notifications](#9-email-notifications) | v | v | v | v | v
-10 | [WhatsApp notifications](#10-whatsapp-notifications) | v | v | v | v | v
-11 | [Trigger log](#11-trigger-log) | v | v | v | v | v
-12 | [User account](#12-user-account) | v | v | v | v | v
-13 | [Admin features](#13-admin-features) | v | v | v | v | v
+
+### Features configurable per country and disaster type 
+
+These are IBF-wide features. Some of them are configured to be on or off on country (and disaster-type) level.
+
+\# | feature | configurable per country
+--- | --- | --- 
+6 | [Early Actions](#6-early-actions) | v
+7 | [Community notifications](#7-community-notifications)  | v
+8 | [Email notifications](#8-email-notifications)  | 
+9 | [WhatsApp notifications](#9-whatsapp-notifications)  | v
+10 | [Trigger log](#10-trigger-log)  | 
+
 
 ---
+## Feature descriptions
 
 ### 1. Events
 
 Forecast data is grouped into separate events which cover separate parts of the country, and can have different lead times and different severity levels.
 
-In `malaria` events are currently used, but not in the way they should. Simply a separate event is uploaded for each pre-defined month (0-month/1-month/2-month). Each month covers the whole country instead of a relevant subpart. Events are not uploaded for a calculated lead time, but instead separately for each lead time.
+\* In `malaria` events are currently used, but not in the way they should. A separate event is uploaded for each pre-defined month/lead time (0-month/1-month/2-month). Each month covers the whole country instead of a relevant subpart only. Events are not uploaded for a calculated lead time, but instead separately for each lead time.
 
 ### 2. Lead times
 
-Whereas IBF started out as giving off forecasts for one or more fixed lead times only (in line with the EAP), it has now largely evolved to flexible lead times. Any forecast within a specified timeframe can lead to a trigger or warning, also if shorter or longer than the EAP-agreed lead time. 
+- The table above indicates which disaster types have **flexible lead times**.
+- Whereas IBF started out as giving off forecasts for one or more fixed lead times only (in line with the EAP), it has now largely evolved to flexible lead times. Any forecast within a specified timeframe can lead to a trigger or warning, also if shorter or longer than the EAP-agreed lead time. 
 - This feature largely aligns in terms of implementation with `Events`.
 
 ### 3. Event areas
@@ -53,40 +62,30 @@ Indicates whether the portal is navigated through breadcrumbs, as indicated by b
 
 ### 5. Timeline
 
-Timeline buttons are not clickable. Originally, the timeline was used to switch between different lead-times and/or events. 
+- The table above indicates which disaster types have a **non-interactive timeline**.
+- Timeline buttons are not clickable. Originally, the timeline was used to switch between different lead-times and/or events. 
 - Now that IBF is (almost) exclusively event-based, there is no need to switch between lead-times anymore, as there is only one lead-time per event.
 - And switching between events can already be done via the chat-section and via the map (i.c.w. breadcrumbs).
 
-### 6. Dashboard navigation
+### 6. Early Actions
+- Early actions can be seen and checked off per area of an event in the portal.
+- Early actions can also be checked off via Kobo-form, if configured
+- Early actions can also be switched off, if configured
 
-This feature includes variety of actions to navigate the data in the portal,
-- switch disaster-type
-- select event via chat, map or timeline
-- use breadcrumbs
-- toggle layers in map
-- click on / hover over areas in map
+### 7. Community notifications
+- Upload community notifications via Kobo to IBF-portal, including geolocation and photo.
+- See (and dismiss) notifications on map in the portal
+- Can be configured per country
+- See also [[Community notifications]]
 
-### 7. Early Actions
-- Manage early actions from the portal
-- Manage early actions from Kobo
+### 8. Email notifications
+- Events potentially leads to automatic email notifications, depending on severity (not for some warnings) and leadTime (not for ongoing). 
+- Handled via Mailchimp
 
-### 8. Community notifications
+### 9. WhatsApp notifications
+- See also [[WhatsApp notifications]]
 
-### 9. Email notifications
-
-### 10. WhatsApp notifications
-
-### 11. Trigger log
-
-### 12. User account
-
-- Log in
-- Log out
-- Change password
-
-### 13. Admin features
-
-- Switch mock scenario
-- Switch country
-- Trigger log all IBF
-- Status report
+### 10. Trigger log
+- Table overview of all past trigger events
+- Can be accessed for specific country and disaster-type from the IBF-portal
+- Or for all countries and disaster-type, from admin-menu in IBF-portal
