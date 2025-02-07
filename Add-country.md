@@ -38,7 +38,6 @@ Add new **country configuration** to [`countries.json`](https://github.com/rodek
             "no": { "label": "No action", "color": "ibf-no-alert-primary", "value": 0 }, // possible forecast state
             "max": { "label": "Trigger issued", "color": "ibf-glofas-trigger", "value": 1 } // possible forecast state
          },
-         "isEventBased": true, // to group forecasts into events, defaults to false
          "enableEarlyActions": true, // to show or hide early actions, defaults to true
          "enableStopTrigger": true, // to allow the user to stop a forecasted trigger, defaults to true
       }
