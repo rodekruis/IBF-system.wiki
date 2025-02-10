@@ -42,7 +42,7 @@ Add new **country configuration** to [`countries.json`](https://github.com/rodek
          "enableEarlyActions": true, // to show or hide early actions, defaults to true
          "enableStopTrigger": true, // to allow the user to stop a forecasted trigger, defaults to true
       }
-      // drought specific config: `droughtSeasonRegions`, `droughtRegions`, `droughtEndOfMonthPipeline`, `showMonthlyEapActions`
+      // drought specific config: `droughtSeasonRegions`, `droughtRegions`, `monthlyForecastInfo`, `showMonthlyEapActions`
       // refer /services/API-service/src/scripts/json/countries.json#L47-L221
    ],
    "adminRegionLabels": { // configure labels for each administrative boundary
