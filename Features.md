@@ -83,7 +83,7 @@ Indicates whether the portal is navigated through breadcrumbs, as indicated by b
 - Handled via Mailchimp
 - When do we notify the user?
 ```mermaid
-flowchart LR
+flowchart
 A[/pipeline run/] -->|data update| B[update events table with new data]
 B -->|for each event with new data| C{is the event ongoing?}
 C -->|yes: the event is ongoing| D(fa:fa-bell inform the user)
