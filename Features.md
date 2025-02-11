@@ -81,6 +81,19 @@ Indicates whether the portal is navigated through breadcrumbs, as indicated by b
 ### 8. Email notifications
 - Events potentially leads to automatic email notifications, depending on severity (not for some warnings) and leadTime (not for ongoing). 
 - Handled via Mailchimp
+- When do we notify the user?
+```mermaid
+flowchart LR
+A[/pipeline run/] -->|data update| B[update events table with new data]
+B -->|for each event with new data| C{is the event ongoing?}
+C -->|yes: the event is ongoing| D(fa:fa-bell inform the user)
+C -->|no: the event is upcoming| D
+B -->|find open events with no new data| E[/events table/]
+E --> F[close open events with no new data]
+F --> G{is the event ongoing?}
+G -->|yes: the event has ended| D
+G -->|no: the event is below threshold| D
+```
 
 ### 9. WhatsApp notifications
 - See also [[WhatsApp notifications]]
