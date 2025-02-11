@@ -31,13 +31,12 @@ This documentation is meant to make clear to pipeline owners how to exactly call
   - Upload exposure data per admin-area for this event via `POST /admin-area-dynamic-data/exposure` (see 1. below)
   - Upload trigger data per `leadTime` for this event via `POST /event/triggers-per-leadtime` (see 2. below)
   - Upload Glofas station data for this event via `POST /point-data/dynamic` (see 3. below)
-  - Upload map image via `POST /event/event-map-image/{countryCodeISO3}/{disasterType}/{eventName}` (see 4. below)
 - After the event loop:
-  - Close old events via `POST /event/close-events` (see 5. below)
+  - Close old events via `POST /event/close-events` (see 4. below)
   - Upload Glofas station data for all other stations via `POST /point-data-dynamic` (see 2. below)
-  - Upload flood extent raster per `leadTime` via `POST /admin-area-dynamic-data/raster/{disasterType}` (see 6. below)
+  - Upload flood extent raster per `leadTime` via `POST /admin-area-dynamic-data/raster/{disasterType}` (see 5. below)
   - [Only if no stations above any threshold] Upload `no alert` exposure data via `POST /admin-area-dynamic-data/exposure` (see 1. below)
-  - Make instruction to decide to send email via `POST /notification/send` (see 7. below)
+  - Make instruction to decide to send email via `POST /notification/send` (see 6. below)
 
 #### API explained
 
@@ -73,23 +72,18 @@ This documentation is meant to make clear to pipeline owners how to exactly call
     - This API-call is made per event/station within the event-loop.
     - Additionally, 1 more API-call with all remaining stations is made after the event-loop. In case of no alerts, this means all stations are in this call.
 
-4. `POST /event/event-map-image/{countryCodeISO3}/{disasterType}/{eventName}` > [example](https://ibf-demo.510.global/docs/#/event/EventController_postEventMapImage)
-    - Currently only used for South Sudan
-    - The pipeline produces a map image which is uploaded, and then used in the email. Optional: Only `South Sudan`
-    - File should be .png format, no requirements on filename. 
-
-5. `POST event/close-events` > [example](https://ibf-demo.510.global/docs/#/event/EventController_closeEvents)
+4. `POST event/close-events` > [example](https://ibf-demo.510.global/docs/#/event/EventController_closeEvents)
     - This call closes old events for the given `country` and `disasterType`.
     - This call must always be made wheter there are currently alerts or not.
 
-6. `POST /admin-area-dynamic-data/raster/{disasterType}` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_postRaster)
+5. `POST /admin-area-dynamic-data/raster/{disasterType}` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_postRaster)
     - Used for uploading the flood extent rasters.
     - The file name should be `flood_extent_<leadTime>_<countryCodeISO3>.tif`
     - Note that multiple events with the same `leadTime` should be aggregated into one .tif first. This implies the aggregation and API-calls should be done after the loop over events. 
     - Flood extents are only calculated for triggers, not for warnings.
     - The pipeline should also upload an empty raster for all `no alert` and all `warning` leadTimes, as otherwise Geoserver will keep showing the last available data from previous pipeline runs for those `leadTimes`. This means that in case of no alerts an empty raster is uploaded for every leadTime.
 
-7. `POST /notification/send` > [example](https://ibf-demo.510.global/docs/#/notification/NotificationController_send) 
+6. `POST /notification/send` > [example](https://ibf-demo.510.global/docs/#/notification/NotificationController_send) 
     - The pipeline ends with this call. It instructs the portal to send notifications via email and WhatsApp.
 
 ### Typhoon
