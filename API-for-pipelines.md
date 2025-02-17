@@ -7,15 +7,44 @@ This documentation is meant to make clear to pipeline owners how to exactly call
 ---
 
 ## Table of Contents
-1. [Flood](#flood)
-2. [Typhoon](#typhoon)
-3. [Flash flood](#flash-flood)
-4. [Drought](#drought)
-5. [Timing](#timing)
-6. [Scenarios](#scenarios)
+1. [Overview](#overview)
+2. [Flood](#flood)
+3. [Typhoon](#typhoon)
+4. [Flash flood](#flash-flood)
+5. [Drought](#drought)
+6. [Timing](#timing)
+7. [Scenarios](#scenarios)
 
 ---
 
+
+### Overview
+
+The overview flowchart describes the structure of a pipeline run. The implementation details vary per disaster type and are detailed in the text below.
+
+```mermaid
+flowchart
+    A(start pipeline)
+    B[detect events from data sources like GloFAS stations, ECWMF, and river gauges]
+    C{how many events?}
+    D[upload indicators for no events<br/><br/>/admin-area-dynamic-data/exposure]
+    E[upload indicators per admin level, and lead time<br/><br/>/admin-area-dynamic-data/exposure]
+    F[upload disaster type indicators like glofas_stations, and typhoon track<br/><br/>/event/triggers-per-leadtime<br/>/typhoon-track]
+    G[upload non-event data like river guages, and raster files<br/><br/>/point-data/dynamic<br/>/admin-area-dynamic-data/raster<br/>/lines-data/exposure-status]
+    H[inform the portal that the upload is complete<br/><br/>/event/close-events<br/>/notification/send]
+    I(stop pipeline)
+    A --> B
+    B --> C
+    C -->|zero| D
+    C -->|non-zero| E
+    subgraph one["<div style="width:20em; height:10em; display:flex; justify-content: flex-start; align-items:flex-start;">for each event</div>"]
+    E --> F
+    end
+    D --> G
+    F --> G
+    G --> H
+    H --> I
+```
 
 ### Flood
 
@@ -64,7 +93,7 @@ This documentation is meant to make clear to pipeline owners how to exactly call
     - The `thresholdReached` per `leadTime` is used to distinguish trigger alerts from warning alerts. This means it should be `false` for a warning, and `true` for a trigger. 
     - Use these properties to indicate a scenario where an observed trigger already exceeds a warning threshold earlier. Do so by setting `triggered=true` and `thresholdReached=false` for the `leadTimes` where a warning is exceeded and the trigger is not. For the `leadTimes` where the trigger is exceeded, both are true. 
 
-3. `POST point-data/dynamic` > [example](https://ibf-demo.510.global/docs/#/point-data/PointDataController_uploadDynamicPointData)
+3. `POST /point-data/dynamic` > [example](https://ibf-demo.510.global/docs/#/point-data/PointDataController_uploadDynamicPointData)
     - Used for uploading Glofas station dynamic data
     - For Glofas data, a separate API-call must be made for each `key`: `forecastLevel`,`forecastReturnPeriod`,`triggerLevel`,`eapAlertClass`
     - `eapAlertClass` must be one of the values `no`,`min`,`med` or `max`, where the first means no alert, the last means trigger alert, and the middle categories represent lower threshold (only use this if multiple thresholds are defined for the country). These values should align with alert_threshold=0/0.3/0.7/1 in the exposure endpoint.
@@ -72,7 +101,7 @@ This documentation is meant to make clear to pipeline owners how to exactly call
     - This API-call is made per event/station within the event-loop.
     - Additionally, 1 more API-call with all remaining stations is made after the event-loop. In case of no alerts, this means all stations are in this call.
 
-4. `POST event/close-events` > [example](https://ibf-demo.510.global/docs/#/event/EventController_closeEvents)
+4. `POST /event/close-events` > [example](https://ibf-demo.510.global/docs/#/event/EventController_closeEvents)
     - This call closes old events for the given `country` and `disasterType`.
     - This call must always be made wheter there are currently alerts or not.
 
@@ -117,7 +146,7 @@ This documentation is meant to make clear to pipeline owners how to exactly call
   
 2. `POST /typhoon-track` > [example](https://ibf-demo.510.global/docs/#/typhoon-track/TyphoonTrackController_uploadTyphoonTrack)
 
-3. `POST event/close-events` > [example](https://ibf-demo.510.global/docs/#/event/EventController_closeEvents)
+3. `POST /event/close-events` > [example](https://ibf-demo.510.global/docs/#/event/EventController_closeEvents)
     - This call closes old events for the given `country` and `disasterType`.
     - This call must always be made wheter there are currently alerts or not.
     - NOTE: pipeline currently does not make this call yet. The same logic is initiated through (4.) as a backup.
@@ -166,7 +195,7 @@ This documentation is meant to make clear to pipeline owners how to exactly call
     - This means that if there are 2 events with the same `leadTime`, they have to be combined in the same flood extent tif-file. And therefore this call is made outside of the event-loop.
     - The flood extent should always be uploaded with the same bounding box, even if the event area is smaller.
 
-5. `POST event/close-events` > [example](https://ibf-demo.510.global/docs/#/event/EventController_closeEvents)
+5. `POST /event/close-events` > [example](https://ibf-demo.510.global/docs/#/event/EventController_closeEvents)
     - This call closes old events for the given `country` and `disasterType`.
     - This call must always be made wheter there are currently alerts or not.
 
@@ -216,7 +245,7 @@ This documentation is meant to make clear to pipeline owners how to exactly call
     - The filename is defined as `rain_rp_<leadTime>_<countryCodeISO3>.tif`.
     - This means that if there are 2 events with the same `leadTime`, they have to be combined in the same flood extent tif-file. And therefore this call is made outside of the event-loop.
 
-3. `POST event/close-events` > [example](https://ibf-demo.510.global/docs/#/event/EventController_closeEvents)
+3. `POST /event/close-events` > [example](https://ibf-demo.510.global/docs/#/event/EventController_closeEvents)
     - This call closes old events for the given `country` and `disasterType`.
     - This call must always be made wheter there are currently alerts or not.
     - The pipeline currently does not make this call yet. The same logic is initiated through (4.) as a backup.
