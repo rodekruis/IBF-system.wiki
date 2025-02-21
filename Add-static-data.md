@@ -44,6 +44,7 @@
 
 In addition to static data, configuration data can also be updated via API. This involves:
 - [admin areas](https://ibf-demo.510.global/docs#/admin-areas/AdminAreaController_addOrUpdateAdminAreas)
+  - See [this section in Add country guide](https://github.com/rodekruis/IBF-system/wiki/Add-country#2-add-administrative-boundaries) for requirements
 - [event areas](https://ibf-test.510.global/docs#/admin-areas/AdminAreaController_addOrUpdateEventAreas)
 - [country settings](https://ibf-demo.510.global/docs#/country/CountryController_addOrUpdateCountries)
 - [notification info settings](https://ibf-demo.510.global/docs#/country/CountryController_addOrUpdateNotificationInfo)
