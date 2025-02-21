@@ -24,14 +24,15 @@ The overview flowchart describes the structure of a pipeline run. The implementa
 
 ```mermaid
 flowchart
+    classDef wrap text-wrap: wrap;
     A(start pipeline)
-    B[detect events from data sources like GloFAS stations, ECWMF, and river gauges]
+    B[detect events from data sources like GloFAS stations, ECWMF, and river gauges]:::wrap
     C{how many events?}
-    D[upload indicators for no events<br/><br/>/admin-area-dynamic-data/exposure]
-    E[upload indicators per admin level, and lead time<br/><br/>/admin-area-dynamic-data/exposure]
-    F[upload disaster type indicators like glofas_stations, and typhoon track<br/><br/>/event/triggers-per-leadtime<br/>/typhoon-track]
-    G[upload non-event data like river guages, and raster files<br/><br/>/point-data/dynamic<br/>/admin-area-dynamic-data/raster<br/>/lines-data/exposure-status]
-    H[inform the portal that the upload is complete<br/><br/>/event/close-events<br/>/notification/send]
+    D[upload indicators for no events<br/><br/>/admin-area-dynamic-data/exposure]:::wrap
+    E[upload indicators per admin level, and lead time<br/><br/>/admin-area-dynamic-data/exposure]:::wrap
+    F[upload disaster type indicators like glofas_stations, and typhoon track<br/><br/>/event/triggers-per-leadtime<br/>/typhoon-track]:::wrap
+    G[upload non-event data like river guages, and raster files<br/><br/>/point-data/dynamic<br/>/admin-area-dynamic-data/raster<br/>/lines-data/exposure-status]:::wrap
+    H[inform the portal that the upload is complete<br/><br/>/event/close-events<br/>/notification/send]:::wrap
     I(stop pipeline)
     A --> B
     B --> C
