@@ -1,43 +1,37 @@
-### DEFINITION OF IBF SYSTEM 
+### Definition of IBF System 
 a system that displays and disseminates early warning notifications for an incoming disaster and visualizes relevant information to support decision making, following the country early action protocol.
 
-### SYSTEM COMPONENTS & DEFINITIONS
+
+### System components & definitions
 
 The components of the **IBF System** are
-* **IBF dashboard**, i.e. the frontend
-* **IBF API**, i.e. the backend
-* **IBF database**
+* **IBF portal**, consisting of
+    * **IBF dashboard**, i.e. the frontend
+    * **IBF API**, i.e. the backend
 * **IBF pipelines**, i.e. implementations of trigger models
+* **IBF database**
 
-Additionally, we refer to the **IBF portal** as the combination of IBF dashboard and IBF API, i.e. frontend and backend.
+
+### Main Concepts
+
+- **disaster type**: IBF has separate forecasts and dashboard tabs for each disaster type: *floods*, *flash floods*, *typhoon*, *drought*, *malaria*. Also referred to as *hazard type*.
+- **event**: IBF pipeline can identify and upload 0 or more events in each pipeline run, where events can differ in terms of geographical location, *lead time*, *severity*, *exposure* and *probability*.
+- **lead time**: Amount of time between forecast and forecasted start of *event*.
+- **alert**: General term for either **warning** or **trigger**, meaning any event passing the lowest severity threshold set for that country and disaster type. Equivalent to **event**.
+- **warning**: An *alert*/*event* that does not exceed *trigger* thresholds, but does exceed the (lowest) warning threshold (out of potentially multiple).
+- **trigger**: An *alert*/*event* that exceeds the *trigger* threshold, which is typically set by *severity*, but alternatively by *lead time* or *accuracy*. A *trigger* can be forecasted by the pipeline, or it can be "set" by a user based on a forecasted warning.
+- **notification**: An *alert* can or cannot lead to a notification, through either *email* or *WhatsApp*.
+- **severity**: Measure of severity of a forecasted event. This measure directly relates to the different warning thresholds there might be. Is in principle separate from that event being a *trigger* or not.
+- **exposure**: Measure of exposure of a forecasted event. There is a typically a **main exposure indicator** such as *population affected*, but any number of exposure indicators can be defined per country and disaster type. 
+- **probability**: Measure of probability of a forecasted event. E.g. operationalized by percentage of ensemble runs exceeding a certain severity threshold in the pipeline.
+
 
 #### **IBF pipelines**
 the IBF pipelines roughly follow three steps:
 1. **ingest** hazard and vulnerability data, from external data providers
 2. **forecast** the risk and potential impact of hazards for given lead time(s)
-    * compute _severity_, _likelihood_, and _risk_
-    * compute _exposure_, i.e. any data supporting severity
+    * compute _severity_, _probability_, and _exposure_
 4. send this information to the IBF portal
-Note: the pipelines upload all information regardless of risk, each time they run.
-
-**severity** - A continuous number ∈ [0, 1] representing the potential impact of a certain hazard.
-
-**likelihood** - A continuous number ∈ [0, 1] representing the probability of a certain hazard to occur.
-
-**risk** - A linear combination of severity and likelihood.
-
-**risk level** - A discrete classification of risk, e.g. _high_, _medium_ and _low_ risk.
-
-**threshold** - A criterion according to which risk classes are attributed.
-
-**alert** - The action of notifying the user about risk and/or risk class.
-
-#### TODOS
-- list and rationalize exposure layers
-- move from fixed lead time to continuous time
-- define risk class (country-specific, e.g. high-medium-low) for IBF System
-- discuss the notion of "event" --> Blaise, Aki, Gulfaraz (Jacopo to do)
-- visualize this in a flowchart (Jacopo to do)
-
+Note: the pipelines upload all information, also if no _events_, each time they run.
 
 
