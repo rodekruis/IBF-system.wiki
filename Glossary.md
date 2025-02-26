@@ -24,6 +24,11 @@ The components of the **IBF System** are
 - **severity**: Measure of severity of a forecasted event. This measure directly relates to the different warning thresholds there might be. Is in principle separate from that event being a *trigger* or not.
 - **exposure**: Measure of exposure of a forecasted event. There is a typically a **main exposure indicator** such as *population affected*, but any number of exposure indicators can be defined per country and disaster type. 
 - **probability**: Measure of probability of a forecasted event. E.g. operationalized by percentage of ensemble runs exceeding a certain severity threshold in the pipeline.
+- **last upload time**: Last upload time from pipeline to API for a particular country and disaster type.
+- **admin level**: Administrative level of administrative areas in a country, e.g. level 1 for Counties, 2 for Subcounties, 3 for Wards in Kenya.
+- **admin area**: Particular administrative area, e.g. county 'Baringo' in Kenya. Having a *placeCode* as unique identifier, having geo-data on boundaries, and having any number of indicators with datapoints related to it.
+- **event area**: One map polygon that shows the aggregate of all *admin areas* included in the *event*. Shown as such in National / multi-event view. Currently implemented only for disaster type *flash floods*.
+- **early actions**: Actions that can be defined per country and disaster type that should be taken in case of an *alert*.
 
 
 #### **IBF pipelines**
