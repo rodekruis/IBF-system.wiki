@@ -12,7 +12,7 @@ These are features that are currently implemented for some disaster-types, but n
 2 | [Lead times](#2-lead-times) | v | v | v | v |
 3 | [Event areas](#3-event-areas) | | v | | |
 4 | [Breadcrumbs](#4-breadcrumbs) | v | v | | |
-5 | [Timeline](#5-timeline) | v | v | | |
+5 | [Duration in timeline](#5-duration-in-timeline) | v |  | v | |
 
 ### Features configurable per country and disaster type 
 
@@ -60,12 +60,10 @@ Indicates whether the portal is navigated through breadcrumbs, as indicated by b
 - If a disaster-type does not have breadcrumbs implemented, instead always all admin-levels of the country will be shown, but only the "active" admin-levels will be be enabled/clickable. 
 - NOTE: to implement breadcrumbs for drought/typhoon, first 'event areas' must be implemented. Additionally, because evnets can overlap geographically, it must be made possible to show overlapping event-areas. (Or als alternative: skip National View, and open on 1st event.)
 
-### 5. Timeline
+### 5. Duration in timeline
 
-- The table above indicates which disaster types have a **non-interactive timeline**.
-- Timeline buttons are not clickable. Originally, the timeline was used to switch between different lead-times and/or events. 
-- Now that IBF is (almost) exclusively event-based, there is no need to switch between lead-times anymore, as there is only one lead-time per event.
-- And switching between events can already be done via the chat-section and via the map (i.c.w. breadcrumbs).
+- For `floods` and `drought` the timeline indicates duration by also visualizing alert data (warning or trigger) for lead times other than the event starting lead time.
+- This is not per se a direction that all disaster types will move to. E.g. `typhoon` and `flash floods` already have a different working timeline again, namely we only show one button per day there, even though the lead times are defined per hour. Except again if there are multiple event starting lead times on the same day, then they show as separate timeline elements.
 
 ### 6. Early Actions
 - Early actions can be seen and checked off per area of an event in the portal.
