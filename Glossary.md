@@ -14,7 +14,7 @@ The components of the **IBF System** are
 
 ### Main Concepts
 
-- **disaster type**: IBF has separate forecasts and dashboard tabs for each disaster type: *floods*, *flash floods*, *typhoon*, *drought*, *malaria*. Also referred to as *hazard type*.
+- **disaster type**: IBF has separate forecasts and dashboard tabs for each disaster type: *floods*, *flash floods*, *typhoon*, *drought*, *malaria*. Also referred to as *hazard*.
 - **event**: IBF pipeline can identify and upload 0 or more events in each pipeline run, where events can differ in terms of geographical location, *lead time*, *severity*, *exposure* and *probability*.
 - **lead time**: Amount of time between forecast and forecasted start of *event*.
 - **alert**: General term for either **warning** or **trigger**, meaning any event passing the lowest severity threshold set for that country and disaster type. Equivalent to **event**.
