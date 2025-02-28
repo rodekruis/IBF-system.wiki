@@ -13,7 +13,6 @@ These are features that are currently implemented for some disaster-types, but n
 3  | [Event areas](#3-event-areas)                   |       | v           |         |         |
 4  | [Breadcrumbs](#4-breadcrumbs)                   | v     | v           | v       |         |
 5  | [Duration in timeline](#5-duration-in-timeline) | v     |             | v       |         |
-6  | [Undefined lead time](#6-undefined-lead-time)   |       |             |         | v        | 
 
 ### Features configurable per country and disaster type 
 
@@ -43,6 +42,10 @@ Forecast data is grouped into separate events which cover separate parts of the 
 - Whereas IBF started out as giving off forecasts for one or more fixed lead times only (in line with the EAP), it has now largely evolved to flexible lead times. Any forecast within a specified timeframe can lead to a trigger or warning, also if shorter or longer than the EAP-agreed lead time. 
 - This feature largely aligns in terms of implementation with `Events`.
 
+#### 2.1 Undefined lead time
+- A `typhoon` event can have an associated track which is still too far away from land to retrieve any landfall time and thus a lead time from.
+- There is a specific `no-landfall-yet-warning` scenario for this. The timeline shows an additional element at the far end saying 'Undetermined landfall'. Also the chat section and the email have specific copy on this.
+
 ### 3. Event areas
 
 In Event view the event area is depicted via one polygon, instead of via all admin-areas (on default admin level) that are part of that event.
@@ -65,10 +68,6 @@ Indicates whether the portal is navigated through breadcrumbs, as indicated by b
 
 - For `floods` and `drought` the timeline indicates duration by also visualizing alert data (warning or trigger) for lead times other than the event starting lead time.
 - This is not per se a direction that all disaster types will move to. E.g. `typhoon` and `flash floods` already have a different working timeline again, namely we only show one button per day there, even though the lead times are defined per hour. Except again if there are multiple event starting lead times on the same day, then they show as separate timeline elements.
-
-### 6. Undefined lead time
-- A `typhoon` event can have an associated track which is still too far away from land to retrieve any landfall time and thus a lead time from.
-- There is a specific `no-landfall-yet-warning` scenario for this. The timeline shows an additional element at the far end saying 'Undetermined landfall'. Also the chat section and the email have specific copy on this.
 
 ### 6. Early Actions
 - Early actions can be seen and checked off per area of an event in the portal.
