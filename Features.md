@@ -13,6 +13,7 @@ These are features that are currently implemented for some disaster-types, but n
 3  | [Event areas](#3-event-areas)                   |       | v           |         |         |
 4  | [Breadcrumbs](#4-breadcrumbs)                   | v     | v           | v       |         |
 5  | [Duration in timeline](#5-duration-in-timeline) | v     |             | v       |         |
+6  | [Undefined lead time](#6-undefined-lead-time)   |       |             |         | v        | 
 
 ### Features configurable per country and disaster type 
 
@@ -64,6 +65,10 @@ Indicates whether the portal is navigated through breadcrumbs, as indicated by b
 
 - For `floods` and `drought` the timeline indicates duration by also visualizing alert data (warning or trigger) for lead times other than the event starting lead time.
 - This is not per se a direction that all disaster types will move to. E.g. `typhoon` and `flash floods` already have a different working timeline again, namely we only show one button per day there, even though the lead times are defined per hour. Except again if there are multiple event starting lead times on the same day, then they show as separate timeline elements.
+
+### 6. Undefined lead time
+- A `typhoon` event can have an associated track which is still too far away from land to retrieve any landfall time and thus a lead time from.
+- There is a specific `no-landfall-yet-warning` scenario for this. The timeline shows an additional element at the far end saying 'Undetermined landfall'. Also the chat section and the email have specific copy on this.
 
 ### 6. Early Actions
 - Early actions can be seen and checked off per area of an event in the portal.
