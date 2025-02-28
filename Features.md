@@ -6,13 +6,13 @@ This page gives an overview of features in IBF.
 
 These are features that are currently implemented for some disaster-types, but not all. The goal is to implement IBF-wide. 
 
-\# | feature | flood | Flash flood | drought | typhoon | malaria
---- | --- | --- | --- | --- | --- | ---
-1 | [Events](#1-events) | v | v | v | v | *
-2 | [Lead times](#2-lead-times) | v | v | v | v |
-3 | [Event areas](#3-event-areas) | | v | | |
-4 | [Breadcrumbs](#4-breadcrumbs) | v | v | | |
-5 | [Duration in timeline](#5-duration-in-timeline) | v |  | v | |
+\# | feature                                         | flood | Flash flood | drought | typhoon | malaria
+---| ---                                             | ---   | ---         | ---     | ---     | --- 
+1  | [Events](#1-events)                             | v     | v           | v       | v       | *
+2  | [Lead times](#2-lead-times)                     | v     | v           | v       | v       |
+3  | [Event areas](#3-event-areas)                   |       | v           |         |         |
+4  | [Breadcrumbs](#4-breadcrumbs)                   | v     | v           | v       |         |
+5  | [Duration in timeline](#5-duration-in-timeline) | v     |             | v       |         |
 
 ### Features configurable per country and disaster type 
 
