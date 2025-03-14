@@ -7,13 +7,14 @@ This documentation is meant to make clear to pipeline owners how to exactly call
 ---
 
 ## Table of Contents
-1. [Overview](#overview)
-2. [Flood](#flood)
-3. [Typhoon](#typhoon)
-4. [Flash flood](#flash-flood)
-5. [Drought](#drought)
-6. [Timing](#timing)
-7. [Scenarios](#scenarios)
+1. [Pipeline Overview](#overview)
+   1. [Flood](#flood)
+   3. [Typhoon](#typhoon)
+   4. [Flash flood](#flash-flood)
+   5. [Drought](#drought)
+   6. [Malaria](#malaria)
+7. [Timing](#timing)
+8. [Integration testing](#integration-testing)
 
 ---
 
@@ -66,6 +67,16 @@ flowchart
   - Upload Glofas station data for all other stations via `POST /point-data-dynamic` (see 2. below)
   - Upload flood extent raster per `leadTime` via `POST /admin-area-dynamic-data/raster/{disasterType}` (see 4. below)
   - Inform API that upload is complete and it can process events and send notifications, via `POST /events/process` (see 5. below)
+
+#### Relevant scenarios
+
+1. No event
+2. Trigger event
+3. Medium-warning event
+4. Low-warning event
+5. Warning-to-trigger event, which exceeds a warning threshold at an earlier lead time than it exceeds the trigger threshold
+6. Ongoing event. Any of above events, but with lead time of 0 days.
+7. Multi-event. Any combination of above events.
 
 #### API explained
 
@@ -159,6 +170,17 @@ flowchart
     - This involves updating pre-existing events, creating new events, closing old events and - if applicable - sending notifications.
     - This call must always be made wheter there are currently alerts or not.
 
+#### Relevant scenarios
+
+1. No events
+2. Trigger event
+3. Warning event
+4. Event without landfall
+5. Event where landfall cannot be determined yet
+6. Event after landfall (ongoing event)
+7. Multi-event
+
+
 ### Flash flood
 
 #### Structure outline
@@ -208,7 +230,15 @@ flowchart
     - This involves updating pre-existing events, creating new events, closing old events and - if applicable - sending notifications.
     - This call must always be made wheter there are currently alerts or not.
 
-#### Additional notes
+#### Relevant scenarios
+
+1. No event
+2. Warning event
+3. Trigger event
+4. Ongoing event
+5. Multi-event
+
+#### Specific notes
 - After an event has started, the pipeline will keep uploading it with `leadTime` = `0-hour` for 5 days, without changing the forecast values any more. This means the event will stay visible in the portal long enough to still act upon.
   - If during this period of 5 days, a new or stronger forecast is identified in the same event area with leadTime > 0-hour, this trumps the ongoing event.
   - The pipeline owner could deviate from the number 5, but shouldn't without agreeing first.
@@ -256,13 +286,19 @@ flowchart
     - This involves updating pre-existing events, creating new events, closing old events and - if applicable - sending notifications.
     - This call must always be made wheter there are currently alerts or not.
 
+#### Relevant scenarios
+
+1. No events
+2. Trigger events - Raise a trigger event for every season possible, based on current (or specified) calendar month.
+3. Warning events - Raise a warning event for every season possible, based on current (or specified) calendar month.
+4. Ongoing event
 
 ### Malaria
 
 TO COMPLETE
 - Events are (hackily) defined by `leadTime`: `0-month`, `1-month` and `2-month`
 - So use `leadTime` also as `eventName`, such that the API can interpret it as different events.
-- Warning events are now allowed. So use `forecast_trigger` equal to `forecast_severity` (either both 0 or both 1).
+- Warning events are not allowed. So use `forecast_trigger` equal to `forecast_severity` (either both 0 or both 1).
 
 
 ## Timing
@@ -288,28 +324,22 @@ typhoon | every 6 hours
 >  - This can be done by filling in the `date` attribute with any timestamp in September. In principle, day and time do not matter. Obviously. day does matter for daily pipelines and time does matter for 6-hourly pipelines. 
 >  - The `date` attribute is also important for developing/testing/simulating/demo-ing purposes, where you may want to mock a different moment of upload. Or simulate 7 daily uploads after each other very quicly, by each time filling in the `date` attribute with the next day.
 
-## Scenarios
 
-OUTDATED
+## Integration testing
 
-#### Typical scenarios
-1. Trigger: The specified `leadTime` is activated by uploading `forecast_trigger` with `value=1` for at least one area on the `defaultAdminLevel`.
-2. No trigger: When all areas have `value=0` for `forecast_severity`.
-
-#### Typhoon scenarios
-For `typhoon` we included extra scenarios
-1. No events
-2. Event above trigger
-3. Event below trigger
-4. Event without landfall
-5. Event where landfall cannot be determined
-6. Event after landfall
-
-#### Sequences of scenarios
-
-There are also sequences of scenarios (e.g. day 1 scenario X + day 2 scenaro Y) with special relevance.
-
-1. First day below trigger
-    - Technically a subscenario of `no trigger`, but only the 1st day below trigger, while `old event` lasts for 7 days.
-    - Relevance is that on this 1st day a notification to users is sent informing them that the forecast is now below trigger.
-    - This happens only for `floods`.
+It is vital that integration between pipeline and API is tested well. In the absence of automated tests for this, this is mostly a manual exercise at the moment.
+1. Before testing a complete pipeline run, make sure that you follow the above outline completely, both in terms of structure and in terms of details per endpoint. The outline is meant to be complete. If you feel something is missing, contact API maintainers.
+2. Testing happens on the ibf-test API. Make sure that any API-code needed to facilitate the pipeline has been deployed to there. 
+3. You can first test individual endpoints to make sure that API path, paramters and body format are all correct, by asserting a 201 status code. However, do not expect sensible output in the IBF portal based on 1 endpoint call. The IBF Portal needs a complete pipeline run, as outlined in detail above per `disaster-type`. 
+4. When asserting the IBF Portal visually, make sure that all dashboard components are coherent w.r.t. each other. 
+   1. Chat section, timeline section, and map section should all align. 
+   2. Toggle on specific layers in the map where needed, to test e.g. raster layers. 
+   3. If an upload consists of multiple events, check all events - and their map layers - separately.
+5. When done, check with a IBF Portal developer, who can check the IBF portal. In case of issues, developers can check the database and/or API logs to find the issue. Iterate back and forth based on this, until resolved.
+6. Repeat the above steps per relevant `scenario`, as defined above per `disaster-type`.
+7. **IMPORTANT**: Also test *sequences of scenarios*, thereby mimicking consecutive pipeline runs. (Adjust the "date" parameter to simulate consecutive months/days/hours.) Typical sequence of scenarios include:
+   1. Event > no event (This can come with specific event-will-not-occur notification)
+   2. Multi-event > single/less events
+   3. Warning > Trigger (and/or vice versa)
+   4. Ongoing event > no event (This can come with specific event-has-ended notification)
+   5. And more, depending on specific disaster-type. 

@@ -13,6 +13,7 @@ These are features that are currently implemented for some disaster-types, but n
 3  | [Event areas](#3-event-areas)                   |       | v           |         |         |
 4  | [Breadcrumbs](#4-breadcrumbs)                   | v     | v           | v       |         |
 5  | [Duration in timeline](#5-duration-in-timeline) | v     |             | v       |         |
+6  | [Set trigger](#6-set-trigger)                   |       |             | v       |         |
 
 ### Features configurable per country and disaster type 
 
@@ -20,11 +21,11 @@ These are IBF-wide features. Some of them are configured to be on or off on coun
 
 \# | feature | configurable per country
 --- | --- | --- 
-6 | [Early Actions](#6-early-actions) | v
-7 | [Community notifications](#7-community-notifications)  | v
-8 | [Email notifications](#8-email-notifications)  | 
-9 | [WhatsApp notifications](#9-whatsapp-notifications)  | v
-10 | [Trigger log](#10-trigger-log)  | 
+7 | [Early Actions](#7-early-actions) | v
+8 | [Community notifications](#8-community-notifications)  | v
+9 | [Email notifications](#9-email-notifications)  | 
+10 | [WhatsApp notifications](#10-whatsapp-notifications)  | v
+11 | [Trigger log](#11-trigger-log)  |
 
 
 ---
@@ -69,18 +70,23 @@ Indicates whether the portal is navigated through breadcrumbs, as indicated by b
 - For `floods` and `drought` the timeline indicates duration by also visualizing alert data (warning or trigger) for lead times other than the event starting lead time.
 - This is not per se a direction that all disaster types will move to. E.g. `typhoon` and `flash floods` already have a different working timeline again, namely we only show one button per day there, even though the lead times are defined per hour. Except again if there are multiple event starting lead times on the same day, then they show as separate timeline elements.
 
-### 6. Early Actions
+### 6. Set trigger
+- This is a disaster-type configuration, currenty only enabled for `drought`
+- If enabled, then `warnings` uploaded by a pipeline can be manually "set" to a `trigger` in the IBF portal, by a user with the right permissions.
+- In the `drought` pipeline it can be configured per country again if the pipeline indeeds uploads `warnings` or if it already uploads `triggers` (which cannot be "set" or "unset" any more).
+
+### 7. Early Actions
 - Early actions can be seen and checked off per area of an event in the portal.
 - Early actions can also be checked off via Kobo-form, if configured
 - Early actions can also be switched off, if configured
 
-### 7. Community notifications
+### 8. Community notifications
 - Upload community notifications via Kobo to IBF-portal, including geolocation and photo.
 - See (and dismiss) notifications on map in the portal
 - Can be configured per country
 - See also [[Community notifications]]
 
-### 8. Email notifications
+### 9. Email notifications
 - Events potentially leads to automatic email notifications, depending on severity (not for some warnings) and leadTime (not for ongoing). 
 - Handled via Mailchimp
 - When do we notify the user?
@@ -97,10 +103,10 @@ G -->|yes: the event has ended| D
 G -->|no: the event is below threshold| D
 ```
 
-### 9. WhatsApp notifications
+### 10. WhatsApp notifications
 - See also [[WhatsApp notifications]]
 
-### 10. Trigger log
+### 11. Trigger log
 - Table overview of all past trigger events
 - Can be accessed for specific country and disaster-type from the IBF-portal
 - Or for all countries and disaster-type, from admin-menu in IBF-portal

@@ -17,9 +17,11 @@ The components of the **IBF System** are
 - **disaster type**: IBF has separate forecasts and dashboard tabs for each disaster type: *floods*, *flash floods*, *typhoon*, *drought*, *malaria*. Also referred to as *hazard*.
 - **event**: IBF pipeline can identify and upload 0 or more events in each pipeline run, where events can differ in terms of geographical location, *lead time*, *severity*, *exposure* and *probability*.
 - **lead time**: Amount of time between forecast and forecasted start of *event*.
-- **alert**: General term for either **warning** or **trigger**, meaning any event passing the lowest severity threshold set for that country and disaster type. Equivalent to **event**.
+- **forecast**: Every pipeline run produces a forecast, which can be either an *alert* or *no alert*.
+- **alert**: General term for either **warning** or **trigger**, meaning any event passing the lowest severity threshold set for that country and disaster type. Relates closely to **event**, the difference being that an event is (potentially) long-living across multiple pipeline runs, and can consist of multiple alerts.  
 - **warning**: An *alert*/*event* that does not exceed *trigger* thresholds, but does exceed the (lowest) warning threshold (out of potentially multiple).
 - **trigger**: An *alert*/*event* that exceeds the *trigger* threshold, which is typically set by *severity*, but alternatively by *lead time* or *accuracy*. A *trigger* can be forecasted by the pipeline, or it can be "set" by a user based on a forecasted warning.
+- **set trigger**: A *trigger* that is manually set by a user based on a pipeline *warning*. In contrast to a pipeline-induced trigger.
 - **notification**: An *alert* can or cannot lead to a notification, through either *email* or *WhatsApp*.
 - **severity**: Measure of severity of a forecasted event. This measure directly relates to the different warning thresholds there might be. Is in principle separate from that event being a *trigger* or not.
 - **exposure**: Measure of exposure of a forecasted event. There is a typically a **main exposure indicator** such as *population affected*, but any number of exposure indicators can be defined per country and disaster type. 
