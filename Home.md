@@ -3,6 +3,7 @@ This wiki gives more background information on a range of topics that cannot be 
 ## IBF explained
 - [[Glossary]]
 - [[Features]]
+- [[User roles]]
 - [[Software architecture]]
 - [[E2E tests with Azure Test Plan]]
 

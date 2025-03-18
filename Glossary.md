@@ -31,6 +31,7 @@ The components of the **IBF System** are
 - **admin area**: Particular administrative area, e.g. county 'Baringo' in Kenya. Having a *placeCode* as unique identifier, having geo-data on boundaries, and having any number of indicators with datapoints related to it.
 - **event area**: One map polygon that shows the aggregate of all *admin areas* included in the *event*. Shown as such in National / multi-event view. Currently implemented only for disaster type *flash floods*.
 - **early actions**: Actions that can be defined per country and disaster type that should be taken in case of an *alert*.
+- **user role**: Role of a user, which determines what actions can be taken in the IBF Portal. (See [user roles](https://github.com/rodekruis/IBF-system/wiki/User-roles))
 
 
 #### **IBF pipelines**

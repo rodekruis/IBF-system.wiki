@@ -72,7 +72,7 @@ Indicates whether the portal is navigated through breadcrumbs, as indicated by b
 
 ### 6. Set trigger
 - This is a disaster-type configuration, currenty only enabled for `drought`
-- If enabled, then `warnings` uploaded by a pipeline can be manually "set" to a `trigger` in the IBF portal, by a user with the right permissions.
+- If enabled, then `warnings` uploaded by a pipeline can be manually "set" to a `trigger` in the IBF portal, by a user with the 'local-admin' *role* (See [user roles](https://github.com/rodekruis/IBF-system/wiki/User-roles))
 - In the `drought` pipeline it can be configured per country again if the pipeline indeeds uploads `warnings` or if it already uploads `triggers` (which cannot be "set" or "unset" any more).
 
 ### 7. Early Actions
