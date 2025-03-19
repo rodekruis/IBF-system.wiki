@@ -9,12 +9,11 @@ This documentation is meant to make clear to pipeline owners how to exactly call
 ## Table of Contents
 1. [Pipeline Overview](#overview)
    1. [Flood](#flood)
-   3. [Typhoon](#typhoon)
-   4. [Flash flood](#flash-flood)
-   5. [Drought](#drought)
-   6. [Malaria](#malaria)
-7. [Timing](#timing)
-8. [Integration testing](#integration-testing)
+   2. [Typhoon](#typhoon)
+   3. [Flash flood](#flash-flood)
+   4. [Drought](#drought)
+   5. [Malaria](#malaria)
+2. [Timing](#timing)
 
 ---
 
@@ -323,23 +322,3 @@ typhoon | every 6 hours
 >  - This however not always suffices. For example if the input-data for a monthly pipeline is supposed to be available the 25th of September, but is late. Then the pipeline can keep checking daily for availability, but if it's only available on October 2nd, and the pipeline will then process and upload, the IBF-system should know that this is data about September and not about October. 
 >  - This can be done by filling in the `date` attribute with any timestamp in September. In principle, day and time do not matter. Obviously. day does matter for daily pipelines and time does matter for 6-hourly pipelines. 
 >  - The `date` attribute is also important for developing/testing/simulating/demo-ing purposes, where you may want to mock a different moment of upload. Or simulate 7 daily uploads after each other very quicly, by each time filling in the `date` attribute with the next day.
-
-
-## Integration testing
-
-It is vital that integration between pipeline and API is tested well. In the absence of automated tests for this, this is mostly a manual exercise at the moment.
-1. Before testing a complete pipeline run, make sure that you follow the above outline completely, both in terms of structure and in terms of details per endpoint. The outline is meant to be complete. If you feel something is missing, contact API maintainers.
-2. Testing happens on the ibf-test API. Make sure that any API-code needed to facilitate the pipeline has been deployed to there. 
-3. You can first test individual endpoints to make sure that API path, paramters and body format are all correct, by asserting a 201 status code. However, do not expect sensible output in the IBF portal based on 1 endpoint call. The IBF Portal needs a complete pipeline run, as outlined in detail above per `disaster-type`. 
-4. When asserting the IBF Portal visually, make sure that all dashboard components are coherent w.r.t. each other. 
-   1. Chat section, timeline section, and map section should all align. 
-   2. Toggle on specific layers in the map where needed, to test e.g. raster layers. 
-   3. If an upload consists of multiple events, check all events - and their map layers - separately.
-5. When done, check with a IBF Portal developer, who can check the IBF portal. In case of issues, developers can check the database and/or API logs to find the issue. Iterate back and forth based on this, until resolved.
-6. Repeat the above steps per relevant `scenario`, as defined above per `disaster-type`.
-7. **IMPORTANT**: Also test *sequences of scenarios*, thereby mimicking consecutive pipeline runs. (Adjust the "date" parameter to simulate consecutive months/days/hours.) Typical sequence of scenarios include:
-   1. Event > no event (This can come with specific event-will-not-occur notification)
-   2. Multi-event > single/less events
-   3. Warning > Trigger (and/or vice versa)
-   4. Ongoing event > no event (This can come with specific event-has-ended notification)
-   5. And more, depending on specific disaster-type. 
