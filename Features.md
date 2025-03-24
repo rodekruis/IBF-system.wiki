@@ -101,6 +101,7 @@ E --> F[close open events with no new data]
 F --> G{is the event ongoing?}
 G -->|yes: the event has ended| D
 G -->|no: the event is below threshold| D
+H[/set trigger/] --> D
 ```
 
 ### 10. WhatsApp notifications
