@@ -1,6 +1,6 @@
 IBF allows to send WhatsApp notifications
 - for trigger/warning alerts, so equivalent to email notifications
-- for new community notifications (see [guide on community notfications](https://github.com/rodekruis/IBF-system/wiki/Guide-whatsapp-notifications))
+- for new community notifications (see [guide on community notfications](https://github.com/rodekruis/IBF-system/wiki/Community-notifications))
 have a `community_notifications` layer which can be filled via a specific Kobo-form. The Kobo instances used by 510's IBF-system can be found in the internal Tech Doc. This guide allows how to set this up and work with it.
 
 ---
