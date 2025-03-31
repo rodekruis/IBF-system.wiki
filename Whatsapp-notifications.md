@@ -17,6 +17,7 @@ have a `community_notifications` layer which can be filled via a specific Kobo-f
 IBF uses `Twilio` for sending WhatsApp messages.
 - Set up Twilio `IBF-platform` account
 - Create a `messaging service`
+- Create `message templates` of which the text aligns with `notification-info.json`, and copy the right `contentSids`.
 - In local .env update from that messaging service
   - `TWILIO_SID`
   - `TWILIO_AUTHTOKEN`
