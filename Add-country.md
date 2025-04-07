@@ -217,3 +217,4 @@ To add a new country in a production instance, we must not use seed scripts as t
 7. Update EAP-actions (paste whole json or just the new actions)
 8. Update point layers and line layers (red cross branches, glofas stations, etc.)
 9. Create a new country user and store their password in Bitwarden
+> Also add new country to any (admin) all-country users: `INSERT INTO "IBF-app".user_countries("user", country) VALUES('<user-email>', '<countryCodeISO3>')`
