@@ -26,7 +26,7 @@ These are IBF-wide features. Some of them are configured to be on or off on coun
 9 | [Email notifications](#9-email-notifications)  | 
 10 | [WhatsApp notifications](#10-whatsapp-notifications)  | v
 11 | [Trigger log](#11-trigger-log)  |
-
+12 | [Multiple admin levels](#12-multiple-admin-levels)  | v
 
 ---
 ## Feature descriptions
@@ -111,3 +111,12 @@ H[/set trigger/] --> D
 - Table overview of all past trigger events
 - Can be accessed for specific country and disaster-type from the IBF-portal
 - Or for all countries and disaster-type, from admin-menu in IBF-portal
+
+### 12. Multiple admin-levels
+- It is possible to configure multiple administrative levels (admin-level, e.g. Provinces, Municipalities, Neighbourhoods) on country/disaster-type level
+- It is only possible to configure deeper levels than the default admin-level. 
+- The default admin-level is the only level on which early actions are managed.
+- If multiple admin-levels are configured, then after zooming in from National View to Event View to Area View, it allows you to zoom in to a deeper area view, by clicking an area in the map or the list. And so on, for additionally configured admin-levels.
+- This shows dynamic and/or static data on deeper level. 
+- The pipeline needs to produce forecast data for all deeper-level admin-areas if configured
+- This is currently only configured for floods in some countries.
