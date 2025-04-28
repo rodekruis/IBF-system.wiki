@@ -253,9 +253,7 @@ flowchart
 - Pipeline defines events by region and by season, as configured by `droughtSeasonRegions` in [countries.json](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/countries.json).
   - Each country is divided in 1 or more regions, which has 1 or 2 rainy seasons.
   - If it does not rain (enough) in that rainy season, that implies a drought `event`.
-  - `eventName` is set to:
-    - if only 1 region in the country: `<season_name>`
-    - if multiple regions in the country: `<season_name> <region_name>`
+  - `eventName` should be in the format `<season_name>_<region_name>`. Example: `MAM_National`
 - Per region and season:
   - Only start forecasting at most 3 months in advance. If start of season further away, no event, continue to next.
   - The `leadTime` is set by the number of months until the start of the season. If the season starts in March and it is now January, `leadTime=2-month`.
