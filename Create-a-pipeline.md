@@ -37,7 +37,14 @@ The pipeline interacts with these resources by calling relevant Load functions w
 - Storage account stores raw unstructured hazard indication data (GloFAS raster, etc), flood extents, exposure and vulnerability (population, etc).
 - CosmosDB stores intermediate and final forecast (transformed) data.
 
-## Integration testing during development
+## Integration testing
+
+Ideally the pipeline repository includes tests, as e.g. for [riverine floods](https://github.com/rodekruis/IBF-river-flood-pipeline/tree/main/tests).
+
+In addition and/or alternatively, take note of the following manual integration testing guidelines
+
+### Manual integration testing guidelines
+
 > [!IMPORTANT] 
 > Testing happens on the ibf-test API. Make sure that any API-code needed to facilitate the pipeline has been deployed to there. 
 
