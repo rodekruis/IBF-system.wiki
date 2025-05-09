@@ -1,3 +1,6 @@
+> [!NOTE]
+> Adding a country comes with adding at least one `disaster type`. This means we can infer from this guide also how to add a new `disaster type` to an existing country. Some elements of the below list can be skipped in that case.
+
 To add a country, we must choose a supported [disaster type](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/disaster-types.json), [map layers](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/layer-metadata.json), and [indicators](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/indicator-metadata.json).
 
 ---
@@ -39,7 +42,6 @@ Add new **country configuration** to [`countries.json`](https://github.com/rodek
             "max": { "label": "Trigger issued", "color": "ibf-glofas-trigger", "value": 1 } // possible forecast state
          },
          "enableEarlyActions": true, // to show or hide early actions, defaults to true
-         "enableStopTrigger": true, // to allow the user to stop a forecasted trigger, defaults to true
       }
       // drought specific config: `droughtSeasonRegions`, `droughtRegions`, `monthlyForecastInfo`, `showMonthlyEapActions`
       // refer /services/API-service/src/scripts/json/countries.json#L47-L221
@@ -107,7 +109,7 @@ Add **mock data** for dynamic layers. Define scenarios `trigger` and `no-trigger
 
 - Add any pre-existing or new static admin-area layers in `layers.json` with `type=wms`, in line with other examples.
 - There are no required static layers for a working portal, but typically `population` raster is added.
-- Include seed-data for every layer in the (gitignored) `input` folder in [raster-files](https://github.com/rodekruis/IBF-system/blob/44c75e342e1afc658527b2f01e82acb6d6f23ed7/services/API-service/geoserver-volume/raster-files) folder.
+- Include seed-data for every layer in the (gitignored) `input` folder in [raster-files](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/geoserver-volume/raster-files) folder.
 - Create a Geoserver layer for each layer, similar to how that is done for dynamic layers in point (7) below.
 
 #### 5.3. Point layers
@@ -141,13 +143,22 @@ Process (dummy) layer descriptions for all added layers and indicators in XLSX
 
 - For any `wms` layer in `layer-metadata.json`, you need to set up Geoserver stores and layers for every possible `leadTime`
 - You need some (mock) data to do this, so see `Mock raster data` in [Add/update mock scenarios to IBF](https://github.com/rodekruis/IBF-system/wiki/Add-mock-scenario) on where to place this.
-- Subsequently run the mock `trigger` scenario, which automatically creates a file per relevant `leadTime`
-- Log into the [local Geoserver interface](http://localhost:8081/geoserver)
-- Create a store per `leadTime` (so for e.g. `drought` this means 12 times, for all months of the year)
-  - with name `<layerName>_<leadTime>_<countryCodeISO3>` 
-  - and pointing to the right location `file:workspaces/ibf-system/ibf-pipeline/output/<subfolder>/<filename.tif>`
-- Create a layer per store with same name and set the right style under `Publishing`
-- Test if file is referenced correctly through `Layer Preview` and choosing `OpenLayers` format.
+- Subsequently run the mock `trigger` scenario, which automatically creates a file in the `raster-files/output` folder per relevant `leadTime` as defined in `countries.json`.
+- Create a Geoserver store+layer per relevant `leadTime`
+   - Use the script [`_generate-geoserver-layers.js`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/geoserver-volume/geoserver-layers/_generate-geoserver-layers.js) to easily generate this.
+   - First adjust the static content of this script for your current country and disaster-type (search for `FILL IN` in the file)
+      - the bounding box and related content 
+      - pick the right styleId
+      - the right path of the tiff-file 
+   - Run once per required `leadTime` as defined in `countries.json`
+   - At the end, run `docker restart ibf-geoserver` for the changes to take effect
+   - Check the result by logging in the [local Geoserver interface](http://localhost:8081/geoserver), through `Layer Preview` and choosing `OpenLayers` format.
+- If needed, for example if the static bounding box to fill in is unclear, you can create one layer manually and use that as base to update the script.
+   - Log in to [local Geoserver interface](http://localhost:8081/geoserver)
+   - Create a store based on GeoTiff file source.
+   - with name `<layerName>_<leadTime>_<countryCodeISO3>` 
+   - and pointing to the right location `file:workspaces/ibf-system/ibf-pipeline/output/<subfolder>/<filename.tif>`
+   - Create a layer based on the store with same name and set the right style under `Publishing`
 - Test if Geoserver layer is correctly found by portal by seeding & mocking and toggling on the respective layer in the portal
 
 ### 8. Add Early Actions
@@ -192,6 +203,8 @@ Add new user to [users.json](https://github.com/rodekruis/IBF-system/blob/master
 #### 11.1. Video manual
 
 Upload on Youtube + edit link in bit.ly account (see IBF video manuals in Wiki)
+This is optional. If not provided, video content will be hidden in IBF dashboard.
+
 
 #### 11.2. PDF manual
 
