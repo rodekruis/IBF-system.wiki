@@ -184,16 +184,21 @@ flowchart
 
 #### Structure outline
 
-- Pipeline defines events by district (admin level 2), with `eventName=<districtName>`
-- Per district:
-  - Establish a trigger event (leadTime <= 12-hour) or warning event (leadTime > 12-hour)
+- Pipeline defines events by parent admin-area (so e.g. district/admin-level 2 in Malawi), with `eventName=<parentAdminAreaName>`
+- Per potential event / parent admin-area:
+  - Establish the worst `leadTime` in the configured leadTime window (currently 0-hour to 48-hour for all configured countries)
+  - Establish whether the forecast exceeds the (currently single) severity threshold at this `leadTime`. If not, skip out of this event-loop.
+  - Establish whether it is a trigger event or warning event. It can in principal be configured per country how to decide this.
+    - E.g. in Malawi it is based on `leadTime`, if <= 12-hour it is a `trigger`, otherwise a `warning`.
+    - E.g. in Ethiopia it is configured to always be a `warning`.
+    - Instead of on `leadTime` it could also be based on severity or accuracy thresholds.
   - Upload exposure data per admin-area for this event via `POST /admin-area-dynamic-data/exposure` (see 1. below)
-  - Upload exposure data per point of interest for this event via `POST /point-data/dynamic` (see 2. below)
-  - Upload exposure data for roads (lines) and buildings (polygons) for this event via `POST /lines-data/dynamic` (see 3. below)
+  - If configured, upload exposure data per point asset (schools, etc.) for this event via `POST /point-data/dynamic` (see 2. below)
+  - If configured, upload exposure data for roads (lines) and buildings (polygons) for this event via `POST /lines-data/dynamic` (see 3. below)
 - After event-loop
   - [Only if no events] Upload `no alert` exposure data via `POST /admin-area-dynamic-data/exposure` (see 1. below)
-  - Upload river gauge data, as this is not event-related, via `POST /point-data/dynamic` (see 2. below)
-  - Upload flood extent raster per `leadTime` via `POST /admin-area-dynamic-data/raster/{disasterType}` (see 4. below)
+  - Upload relevant rasters (`flood depth` and/or `rainfall forecast`) per `leadTime` via `POST /admin-area-dynamic-data/raster/{disasterType}` (see 4. below)
+  - If configured, upload river gauge data, as this is not event-related, via `POST /point-data/dynamic` (see 2. below)
   - Inform API that upload is complete and it can process events and send notifications, via `POST /events/process` (see 5. below)
 
 #### API explained
@@ -212,7 +217,8 @@ flowchart
       - with `key=exposure` and `pointDataCategory`=schools/health sites/waterpoints
       - Only exposed `fid`s are uploaded, not the non-exposed ones.
     - Also used for uploading dynamic attributes of `gauges`
-      - with `pointDataCategory=gauges` and `key=waterLevel/waterLevelPrevious/waterLevelReference`
+      - use `pointDataCategory=gauges` 
+      - and upload 3 values per gauge with `key=waterLevel/waterLevelPrevious/waterLevelReference`
 
 3. `POST /lines-data/exposure-status` > [example](https://ibf-demo.510.global/docs/#/lines-data/LinesDataController_uploadAssetExposureStatus)
     - Call this to upload a set of exposed line assets (which means `roads` and `buildings` in practice), per `leadTime`.
@@ -220,9 +226,10 @@ flowchart
     - Only exposed `fid`s are uploaded, not the non-exposed ones.
 
 4. `POST /admin-area-dynamic-data/raster/{disasterType}` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_postRaster)
-    - The filename is defined as `flood_extent_<leadTime>_<countryCodeISO3>.tif`.
-    - This means that if there are 2 events with the same `leadTime`, they have to be combined in the same flood extent tif-file. And therefore this call is made outside of the event-loop.
-    - The flood extent should always be uploaded with the same bounding box, even if the event area is smaller.
+    - The filename for 'flood depth' is defined as `flood_extent_<leadTime>_<countryCodeISO3>.tif`.
+    - The filename for 'rainfall forecast' is defined as `rainfall_forecast_<leadTime>_<countryCodeISO3>.tif`
+    - This means that if there are 2 events with the same `leadTime`, they have to be combined in the same tif-file first. And therefore this call is made outside of the event-loop.
+    - The rasters should always be uploaded with the same bounding box (typically nation-wide), even if the event area is smaller.
 
 5. `POST /events/process` > [example](https://ibf-demo.510.global/docs#/event/ProcessPipelineController_processEvents)
     - This call starts event processing for given `country` and `disasterType`.
