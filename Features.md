@@ -14,6 +14,7 @@ These are features that are currently implemented for some disaster-types, but n
 4  | [Breadcrumbs](#4-breadcrumbs)                   | v     | v           | v       |         |
 5  | [Duration in timeline](#5-duration-in-timeline) | v     |             | v       |         |
 6  | [Set trigger](#6-set-trigger)                   |       |             | v       |         |
+7  | [Line/polygon layers](#7-line-or-polygon-layers)|       | v           |         |         |
 
 ### Features configurable per country and disaster type 
 
@@ -21,12 +22,12 @@ These are IBF-wide features. Some of them are configured to be on or off on coun
 
 \# | feature | configurable per country
 --- | --- | --- 
-7 | [Early Actions](#7-early-actions) | v
-8 | [Community notifications](#8-community-notifications)  | v
-9 | [Email notifications](#9-email-notifications)  | 
-10 | [WhatsApp notifications](#10-whatsapp-notifications)  | v
-11 | [Trigger log](#11-trigger-log)  |
-12 | [Multiple admin levels](#12-multiple-admin-levels)  | v
+8 | [Early Actions](#8-early-actions) | v
+9 | [Community notifications](#9-community-notifications)  | v
+10 | [Email notifications](#10-email-notifications)  | 
+11 | [WhatsApp notifications](#11-whatsapp-notifications)  | v
+12 | [Trigger log](#12-trigger-log)  |
+13 | [Multiple admin levels](#13-multiple-admin-levels)  | v
 
 ---
 ## Feature descriptions
@@ -75,18 +76,24 @@ Indicates whether the portal is navigated through breadcrumbs, as indicated by b
 - If enabled, then `warnings` uploaded by a pipeline can be manually "set" to a `trigger` in the IBF portal, by a user with the 'local-admin' *role* (See [user roles](https://github.com/rodekruis/IBF-system/wiki/User-roles))
 - In the `drought` pipeline it can be configured per country again if the pipeline indeeds uploads `warnings` or if it already uploads `triggers` (which cannot be "set" or "unset" any more).
 
-### 7. Early Actions
+### 7. Line or polygon layers
+- In addition to `point` layers, it is also possible to visualize `lines` or `polygon` layers such as 'roads' and 'buildings'.
+- Contrary to `point` layers, the data for this is not directly retrieved from the database, but is rendered via `Geoserver` due to performance reasons, similar to `raster` layers. (Whereas `raster` Geoserver-layers point to a .tif file, these lines Geoserver layers point to a PostGIS database view, which is combining static data on line/polygon coordinates, with dynamic data on exposure status of the line/polygon.)
+- In Geoserver styling can be applied based on available attributes in the database view. Currently e.g. roads and buildings are colored red or green based on exposure status. And e.g. 'highway' roads have a larger width than normal roads. Based on requirements other styling can be configured.
+- Currently, such layers are only configured for `flash-floods`, but in principal this can be applied for any disaster-type.
+
+### 8. Early Actions
 - Early actions can be seen and checked off per area of an event in the portal.
 - Early actions can also be checked off via Kobo-form, if configured
 - Early actions can also be switched off, if configured
 
-### 8. Community notifications
+### 9. Community notifications
 - Upload community notifications via Kobo to IBF-portal, including geolocation and photo.
 - See (and dismiss) notifications on map in the portal
 - Can be configured per country
 - See also [[Community notifications]]
 
-### 9. Email notifications
+### 10. Email notifications
 - Events potentially leads to automatic email notifications, depending on severity (not for some warnings) and leadTime (not for ongoing). 
 - Handled via Mailchimp
 - When do we notify the user?
@@ -104,15 +111,15 @@ G -->|no: the event is below threshold| D
 H[/set trigger/] --> D
 ```
 
-### 10. WhatsApp notifications
+### 11. WhatsApp notifications
 - See also [[WhatsApp notifications]]
 
-### 11. Trigger log
-- Table overview of all past trigger events
+### 12. Trigger log
+- Table overview of all past events
 - Can be accessed for specific country and disaster-type from the IBF-portal
 - Or for all countries and disaster-type, from admin-menu in IBF-portal
 
-### 12. Multiple admin-levels
+### 13. Multiple admin-levels
 - It is possible to configure multiple administrative levels (admin-level, e.g. Provinces, Municipalities, Neighbourhoods) on country/disaster-type level
 - It is only possible to configure deeper levels than the default admin-level. 
 - The default admin-level is the only level on which early actions are managed.
