@@ -72,7 +72,7 @@ Add new **country configuration** to [`countries.json`](https://github.com/rodek
 #### 3.1. Admin area layers
 
 In [`indicator-metadata.json`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/indicator-metadata.json), add `countryCodeISO3` for:
-  - `alert_threshold`: this is a required indicator, indicating trigger/warning status per admin-area.
+  - `trigger`: this is a required indicator for all countries and disaster-types, indicating trigger status per admin-area.
   - Also required is the main exposure indicator, as defined per `disasterType` as `actionsUnit` in [`disasters.json`](https://github.com/rodekruis/IBF-system/blob/master/services/API-service/src/scripts/json/disasters.json).
 
 Other indicators are optional:

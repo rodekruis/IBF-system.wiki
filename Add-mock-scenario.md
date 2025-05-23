@@ -52,7 +52,7 @@ Per scenario create a folder matching the `scenarioName`
     - for `typhoon`: add `typhoon-track.json`
     - for `floods`: add
       - `glofas-station.json`, contains only the station of this event
-      - `triggers-per-leadtime.json`, contains trigger status for all `leadTimes`, thereby indicating duration/complete evolution of the event, instead of just the starting `leadTime` 
+      - `alerts-per-leadtime.json`, contains trigger status for all `leadTimes`, thereby indicating duration/complete evolution of the event, instead of just the starting `leadTime` 
     - for `flash-floods`: dynamic gauge data (if `gauges` layer present)
 - some data is additionally required overall, not per event:
   - `floods`: `glofas-stations-no-trigger.json`. This contains all stations not part of an event. 

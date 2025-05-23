@@ -102,7 +102,6 @@ flowchart
         - Upload `forecast_severity` layer with value=0 for all admin-areas
         - Upload `forecast_trigger` layer with value=0 for all admin-areas
       - Upload `population_affected` layer with value=0 for all admin-area
-    **NOTE*: the setup with `forecast_severity` and `forecast_trigger` recently changed. During a transition period, uploading just `alert_threshold` also still works. (Both 'alert' and 'no alert')
 
 2. `POST /event/alerts-per-leadtime` > [example](https://ibf-demo.510.global/docs#/event/EventController_uploadAlertsPerLeadTime)
     - This API-call is used to indicate per event for which leadTimes warnings and/or triggers are determined (between 0-day and 7-day)
@@ -110,7 +109,6 @@ flowchart
     - The `forecastAlert` property per `leadTime` is used to signify no alert vs any alert (trigger or warning).
     - The `forecastTrigger` per `leadTime` is used to distinguish trigger alerts from warning alerts. This means it should be `false` for a warning, and `true` for a trigger. 
     - Use these properties to indicate a `warning-to-trigger` scenario where an observed trigger already exceeds a warning threshold earlier. Do so by setting `forecastAlert=true` and `forecastTrigger=false` for the `leadTimes` where a warning is exceeded and the trigger is not. For the `leadTimes` where the trigger is exceeded, both are true. 
-    - **NOTE**: This endpoint recently changed. The old endpoint is also still available (with its own DTO) [here](https://ibf-demo.510.global/docs#/event/EventController_uploadTriggerPerLeadTime).
 
 3. `POST /point-data/dynamic` > [example](https://ibf-demo.510.global/docs/#/point-data/PointDataController_uploadDynamicPointData)
     - Used for uploading Glofas station dynamic data
@@ -160,7 +158,6 @@ flowchart
     - Warning events are uploaded via `forecast_severity=1` and `forecast_trigger=0`.
     - Indicate `no events` scenario
       - with `eventName=null`, `leadTime=72-hour`, upload `forecast_severity=0`, `forecast_trigger=0` and `houses_affected` with any value for all admin-areas.
-    **NOTE*: the setup with `forecast_severity` and `forecast_trigger` recently changed. During a transition period, uploading just `alert_threshold` also still works.
   
 2. `POST /typhoon-track` > [example](https://ibf-demo.510.global/docs/#/typhoon-track/TyphoonTrackController_uploadTyphoonTrack)
 
@@ -208,7 +205,6 @@ flowchart
     - Trigger events are uploaded via `forecast_severity=1` and `forecast_trigger=1`. 
     - Warning events are uploaded via `forecast_severity=1` and `forecast_trigger=0`.
     - Indicate no alerts with with `eventName=null`, `leadTime=1-hour`, upload `forecast_severity=0`, `forecast_trigger=0` and `population_affected` with any value for all admin-areas.
-    **NOTE*: the setup with `forecast_severity` and `forecast_trigger` recently changed. During a transition period, uploading just `alert_threshold` also still works.
 
 2. `POST /point-data/dynamic` >  [example](https://ibf-demo.510.global/docs/#/point-data/PointDataController_uploadDynamicPointData)
     - Call this to upload dynamic attributes of point assets, per `pointDataCategory` and optionally per `leadTime`
@@ -279,7 +275,6 @@ flowchart
     - Trigger events are uploaded via `forecast_severity=1` and `forecast_trigger=1`. It should be configurable per country whether the pipeline uploads triggers or warnings.
     - Warning events are uploaded via `forecast_severity=1` and `forecast_trigger=0`.
     - Indicate no alerts with with `eventName=null`, `leadTime` same as calculated in the event scenario, upload `forecast_severity=0`, `forecast_trigger=0` and `population_affected` with any value for all admin-areas
-    - **NOTE*: the setup with `forecast_severity` and `forecast_trigger` recently changed. During a transition period, uploading just `alert_threshold` also still works.
 
 2. `/admin-area-dynamic-data/raster/{disasterType}` > [example](https://ibf-demo.510.global/docs/#/admin-area-dynamic-data/AdminAreaDynamicDataController_postRaster)
     - The filename is defined as `rain_rp_<leadTime>_<countryCodeISO3>.tif`.
