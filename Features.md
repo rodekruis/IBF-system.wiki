@@ -10,7 +10,7 @@ These are features that are currently implemented for some disaster-types, but n
 ---| ---                                             | ---   | ---         | ---     | ---     | --- 
 1  | [Events](#1-events)                             | v     | v           | v       | v       | *
 2  | [Lead times](#2-lead-times)                     | v     | v           | v       | v       |
-3  | [Event areas](#3-event-areas)                   |       | v           |         |         |
+3  | [Event areas](#3-event-areas)                   | v     | v           |         |         |
 4  | [Breadcrumbs](#4-breadcrumbs)                   | v     | v           | v       |         |
 5  | [Duration in timeline](#5-duration-in-timeline) | v     |             | v       |         |
 6  | [Set trigger](#6-set-trigger)                   |       |             | v       |         |
@@ -50,10 +50,11 @@ Forecast data is grouped into separate events which cover separate parts of the 
 
 ### 3. Event areas
 
-In Event view the event area is depicted via one polygon, instead of via all admin-areas (on default admin level) that are part of that event.
-- In `flash-floods` the event-area is defined as the parent-admin-area.
-- For `floods`, `drought` the intention would be to define the polygon in pipeline as the union shape of all event admin-areas (on default admin level). 
-- For `typhoon` an additional complication is that event-areas can overlap geographically.
+If multiple events occur at once, then the portal opens in National View where the various events are depicted in the map via one polygon each, called event areas. This polygon is the union of the admin-areas that are part of that event.
+- Note that the event areas are a consequence of the definition used in pipelines for event identification. In the case of `flash-floods` this is the parent admin-area, while in `floods` it is the group of admin-areas tied to one GloFAS station. 
+- The union can consist of multiple separat polygons if not all event admin-areas are adjacent. 
+- The union is calculated on-the-fly when retrieving event admin-area data from the back-end. This limits performance. Going forward this should be replaced by a one-time calculation during pipeline event processing, which is stored in the database.
+- Currently event areas are only enabled for `flash-floods` and `floods`. 
 
 ### 4. Breadcrumbs
 
