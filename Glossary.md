@@ -29,7 +29,7 @@ The components of the **IBF System** are
 - **last upload time**: Last upload time from pipeline to API for a particular country and disaster type.
 - **admin level**: Administrative level of administrative areas in a country, e.g. level 1 for Counties, 2 for Subcounties, 3 for Wards in Kenya.
 - **admin area**: Particular administrative area, e.g. county 'Baringo' in Kenya. Having a *placeCode* as unique identifier, having geo-data on boundaries, and having any number of indicators with datapoints related to it.
-- **event area**: One map polygon that shows the union of all *admin areas* included in the *event*. Shown as such in National / multi-event view. (See [event areas](https://github.com/rodekruis/IBF-system/wiki/Features#3-event-areas))
+- **event area**: The union of all *admin areas* in the *event*. Shown as such in National / multi-event view. (See [event areas](https://github.com/rodekruis/IBF-system/wiki/Features#3-event-areas))
 - **early actions**: Actions that can be defined per country and disaster type that should be taken in case of an *alert*.
 - **user role**: Role of a user, which determines what actions can be taken in the IBF Portal. (See [user roles](https://github.com/rodekruis/IBF-system/wiki/User-roles))
 

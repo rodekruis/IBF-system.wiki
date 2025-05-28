@@ -51,10 +51,9 @@ Forecast data is grouped into separate events which cover separate parts of the 
 ### 3. Event areas
 
 If multiple events occur at once, then the portal opens in National View where the various events are depicted in the map via one polygon each, called event areas. This polygon is the union of the admin-areas that are part of that event.
-- Note that the event areas are a consequence of the definition used in pipelines for event identification. In the case of `flash-floods` this is the parent admin-area, while in `floods` it is the group of admin-areas tied to one GloFAS station. 
+- The event areas is calculated as the union of admin-areas with the same `eventName` as uploaded by the pipeline. It is therefore up to the pipeline's definition how to organize events. Currently this is e.g. according to parent admin-area for `flash-floods`, while in `floods` it is the group of admin-areas tied to one GloFAS station. But the pipeline can in principal choose any other grouping logic. 
 - The union can consist of multiple separat polygons if not all event admin-areas are adjacent. 
-- The union is calculated on-the-fly when retrieving event admin-area data from the back-end. This limits performance. Going forward this should be replaced by a one-time calculation during pipeline event processing, which is stored in the database.
-- Currently event areas are only enabled for `flash-floods` and `floods`. 
+- Currently event areas are only enabled for `flash-floods` and `floods`, due to e.g. performance limitations.
 
 ### 4. Breadcrumbs
 
